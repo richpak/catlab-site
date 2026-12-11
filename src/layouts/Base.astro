@@ -1,6 +1,5 @@
 ---
-import '@fontsource-variable/newsreader';
-import '@fontsource-variable/source-sans-3';
+import '@fontsource-variable/inter';
 import '../styles/global.css';
 
 interface Props {
@@ -45,10 +44,7 @@ const here = Astro.url.pathname;
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="/">
-          <strong>CAT Lab</strong>
-          <span>Cognition and Automated Technology</span>
-        </a>
+        <a class="brand" href="/">CAT Lab</a>
         {
           !plain && (
             <nav class="site-nav" aria-label="Main">
@@ -72,6 +68,14 @@ const here = Astro.url.pathname;
         <footer class="site-footer" id="contact">
           <div class="wrap">
             <div>
+              <strong class="brand">CAT Lab</strong>
+              <p>
+                Cognition and Automated Technology Lab
+                <br />
+                <a href="https://www.clemson.edu/cbshs/departments/psychology/">Department of Psychology</a>, Clemson University
+              </p>
+            </div>
+            <div>
               <h2>Contact</h2>
               <p>
                 Richard Pak, Lab Director
@@ -86,13 +90,11 @@ const here = Astro.url.pathname;
               <p>
                 Brackett Hall, 410b
                 <br />
-                <a href="https://www.clemson.edu/cbshs/departments/psychology/">Department of Psychology</a>
-                <br />
-                Clemson University
+                Clemson, South Carolina
               </p>
             </div>
             <p class="fine">
-              © {new Date().getFullYear()} Cognition and Automated Technology Lab, Clemson University. <a href="/rss.xml">News feed</a>
+              © {new Date().getFullYear()} Cognition and Automated Technology Lab. <a href="/rss.xml">News feed</a>
             </p>
           </div>
         </footer>

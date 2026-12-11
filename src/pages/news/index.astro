@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { allNews, formatDate } from '../../lib/data.js';
+import NewsList from '../../components/NewsList.astro';
+import { allNews } from '../../lib/data.js';
 
 const news = await allNews();
 const years = [...new Set(news.map((p) => p.data.date.getUTCFullYear()))];
@@ -17,19 +18,7 @@ const years = [...new Set(news.map((p) => p.data.date.getUTCFullYear()))];
     years.map((y) => (
       <section>
         <h2 id={`y${y}`}>{y}</h2>
-        <ul class="news-list">
-          {news
-            .filter((p) => p.data.date.getUTCFullYear() === y)
-            .map((post) => (
-              <li>
-                <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
-                <span>
-                  {post.data.kind === 'publication' && <span class="tag">Published</span>}
-                  <a href={`/news/${post.id}/`}>{post.data.title}</a>
-                </span>
-              </li>
-            ))}
-        </ul>
+        <NewsList posts={news.filter((p) => p.data.date.getUTCFullYear() === y)} />
       </section>
     ))
   }
@@ -39,12 +28,25 @@ const years = [...new Set(news.map((p) => p.data.date.getUTCFullYear()))];
   .years {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.2rem 1rem;
+    gap: 0.4rem 0.5rem;
     margin: 0;
-    font-size: 0.95rem;
+  }
+  .years a {
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--ink);
+    background: var(--soft);
+    border-radius: 999px;
+    padding: 0.25rem 0.8rem;
+  }
+  .years a:hover {
+    background: var(--ink);
+    color: #fff;
   }
   h2 {
-    color: var(--accent);
+    font-size: 2.25rem;
+    margin: 3.5rem 0 1rem;
     scroll-margin-top: 1rem;
   }
 </style>

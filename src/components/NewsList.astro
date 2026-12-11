@@ -1,0 +1,85 @@
+---
+import { formatDate } from '../lib/data.js';
+
+const { posts } = Astro.props;
+---
+
+<ul class="news">
+  {
+    posts.map((post) => (
+      <li>
+        <a href={`/news/${post.id}/`}>
+          <span class="meta">
+            <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
+            {post.data.kind === 'publication' && <b>New paper</b>}
+          </span>
+          <strong>{post.data.title}</strong>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .news {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 2px solid var(--ink);
+  }
+  a {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr) auto;
+    gap: 0.25rem 2rem;
+    align-items: baseline;
+    padding: 1.3rem 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .meta {
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .meta b {
+    display: block;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  strong {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+  .arrow {
+    font-size: 1.3rem;
+    color: var(--muted);
+    transition: transform 0.15s;
+  }
+  a:hover strong,
+  a:hover .arrow {
+    color: var(--accent);
+  }
+  a:hover .arrow {
+    transform: translateX(4px);
+  }
+  @media (max-width: 44rem) {
+    a {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .meta {
+      grid-column: 1 / -1;
+    }
+    .meta b {
+      display: inline;
+      margin-left: 0.6rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .arrow {
+      transition: none;
+    }
+  }
+</style>

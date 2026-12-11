@@ -18,12 +18,11 @@ const { Content } = await render(post);
 <Base title={post.data.title}>
   <article class="prose">
     <p class="eyebrow">
-      <a href="/news/">News</a> · <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
+      <a href="/news/">News</a> · {post.data.kind === 'publication' && 'New paper · '}<time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
     </p>
     <h1>
       {post.data.title}
     </h1>
-    {post.data.kind === 'publication' && <p><span class="tag">Published</span></p>}
     {post.data.image && <img src={post.data.image} alt="" />}
     <Content />
   </article>
@@ -35,7 +34,9 @@ const { Content } = await render(post);
 
 <style>
   h1 {
-    font-size: clamp(1.75rem, 3.5vw, 2.35rem);
+    font-size: clamp(1.9rem, 4vw, 2.75rem);
+    letter-spacing: -0.035em;
+    line-height: 1.1;
   }
   .eyebrow a {
     color: inherit;
@@ -46,8 +47,16 @@ const { Content } = await render(post);
     gap: 2rem;
     margin-top: 3.5rem;
     padding-top: 1.25rem;
-    border-top: 1px solid var(--rule);
+    border-top: 1px solid var(--line);
     font-size: 0.95rem;
+    font-weight: 600;
+  }
+  .pager a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .pager a:hover {
+    color: var(--accent);
   }
   .pager .next {
     text-align: right;

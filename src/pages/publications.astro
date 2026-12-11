@@ -109,16 +109,16 @@ const sections = [
     width: 5.5rem;
     height: auto;
     flex: none;
-    border-radius: 3px;
-    box-shadow: 0 2px 8px rgba(31, 58, 95, 0.18);
+    border-radius: 4px;
+    box-shadow: 0 2px 10px rgba(16, 20, 24, 0.15);
   }
   .book strong {
     display: block;
-    font-family: var(--serif);
-    font-size: 1.1rem;
-    font-weight: 500;
-    line-height: 1.3;
-    color: var(--navy);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    color: var(--ink);
   }
   .book:hover strong {
     color: var(--accent);
@@ -132,27 +132,22 @@ const sections = [
     line-height: 1.4;
   }
   .filter {
-    margin: 3.5rem 0 0;
-    padding-top: 1.75rem;
-    border-top: 1px solid var(--rule);
+    margin: 4rem 0 0;
   }
   .filter label {
     display: block;
-    font-size: 0.78rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 0.9rem;
     font-weight: 600;
-    color: var(--muted);
-    margin-bottom: 0.4rem;
+    margin-bottom: 0.5rem;
   }
   .filter input {
     width: min(100%, 30rem);
     font: inherit;
-    padding: 0.55rem 0.8rem;
-    border: 1px solid #c9c0b1;
-    border-radius: 4px;
-    background: var(--surface);
-    color: var(--text);
+    padding: 0.75rem 1.2rem;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ink);
   }
   .filter p {
     margin: 0.5rem 0 0;
@@ -161,14 +156,18 @@ const sections = [
     color: var(--muted);
   }
   section h2 {
-    margin-top: 1.5rem;
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    margin: 2rem 0 1.25rem;
+  }
+  section h2 + .year {
+    border-top: 2px solid var(--ink);
   }
   .year {
     display: grid;
     grid-template-columns: 6rem minmax(0, 1fr);
     gap: 0 1.5rem;
-    border-top: 1px solid var(--rule);
-    padding: 1rem 0 0.25rem;
+    border-top: 1px solid var(--line);
+    padding: 1.1rem 0 0.25rem;
   }
   .year[hidden],
   section[hidden] {
@@ -177,7 +176,7 @@ const sections = [
   .year h3 {
     margin: 0;
     font-size: 1.15rem;
-    color: var(--accent);
+    font-weight: 800;
   }
   .year ul {
     list-style: none;

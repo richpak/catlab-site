@@ -76,10 +76,14 @@ import photo from '../../assets/richard-pak.png';
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem 1.5rem;
+    font-weight: 600;
+  }
+  h1 {
+    font-size: clamp(2.4rem, 5vw, 3.5rem);
   }
   aside img {
     display: block;
-    border-radius: 6px;
+    border-radius: var(--radius);
     margin-bottom: 1.25rem;
   }
   aside h3 {

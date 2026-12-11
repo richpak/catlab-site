@@ -15,7 +15,7 @@ const { post, newer, older } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<Base title={post.data.title}>
+<Base title={post.data.title} image={post.data.image}>
   <article class="prose">
     <p class="eyebrow">
       <a href="/news/">News</a> · {post.data.kind === 'publication' && 'New paper · '}<time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
@@ -27,9 +27,28 @@ const { Content } = await render(post);
     <Content />
   </article>
   <nav class="pager prose" aria-label="More news">
-    {older ? <a href={`/news/${older.id}/`}>← {older.data.title}</a> : <span />}
-    {newer ? <a class="next" href={`/news/${newer.id}/`}>{newer.data.title} →</a> : <span />}
+    {
+      older ? (
+        <a href={`/news/${older.id}/`}>
+          <small>← Older</small>
+          {older.data.title}
+        </a>
+      ) : (
+        <span />
+      )
+    }
+    {
+      newer ? (
+        <a class="next" href={`/news/${newer.id}/`}>
+          <small>Newer →</small>
+          {newer.data.title}
+        </a>
+      ) : (
+        <span />
+      )
+    }
   </nav>
+  <p class="all prose"><a class="btn ghost" href="/news/">All news</a></p>
 </Base>
 
 <style>
@@ -58,7 +77,29 @@ const { Content } = await render(post);
   .pager a:hover {
     color: var(--accent);
   }
+  .pager small {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
   .pager .next {
     text-align: right;
+  }
+  .all {
+    margin-top: 2.5rem;
+    text-align: center;
+  }
+  @media (max-width: 40rem) {
+    .pager {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    .pager .next {
+      text-align: left;
+    }
   }
 </style>

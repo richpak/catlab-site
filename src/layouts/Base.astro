@@ -6,6 +6,7 @@ interface Props {
   title?: string;
   description?: string;
   plain?: boolean;
+  image?: string;
 }
 
 const site = 'Cognition and Automated Technology Lab';
@@ -13,6 +14,7 @@ const {
   title,
   description = 'The CAT Lab at Clemson University studies how people think about, trust, and work with automated technology such as AI and robots.',
   plain = false,
+  image,
 } = Astro.props;
 const fullTitle = title ? `${title} · CAT Lab` : `CAT Lab · ${site}`;
 const nav = [
@@ -23,6 +25,8 @@ const nav = [
   ['Pictures', '/pictures/'],
 ];
 const here = Astro.url.pathname;
+// The picture shown when a page is shared in email, Slack, or social media.
+const shareImage = new URL(image ?? '/og.png', Astro.site);
 ---
 
 <!doctype html>
@@ -39,6 +43,13 @@ const here = Astro.url.pathname;
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={new URL(here, Astro.site)} />
+    <meta property="og:site_name" content={`CAT Lab · ${site}`} />
+    <meta property="og:image" content={shareImage} />
+    {!image && <meta property="og:image:width" content="1200" />}
+    {!image && <meta property="og:image:height" content="630" />}
+    <meta property="og:image:alt" content={image ? '' : 'CAT Lab: How people think about, trust, and work with autonomous technology.'} />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -90,5 +101,12 @@ const here = Astro.url.pathname;
         </footer>
       )
     }
+    <script>
+      // Draws a thin line under the header once the page has scrolled.
+      const header = document.querySelector('.site-header');
+      const update = () => header?.classList.toggle('scrolled', window.scrollY > 8);
+      addEventListener('scroll', update, { passive: true });
+      update();
+    </script>
   </body>
 </html>

@@ -46,6 +46,21 @@ a:hover {
   color: var(--ink);
 }
 
+::selection {
+  background: #d6defa;
+  color: var(--ink);
+}
+
+p,
+li,
+figcaption {
+  text-wrap: pretty;
+}
+
+[id] {
+  scroll-margin-top: 5.5rem;
+}
+
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
@@ -96,10 +111,32 @@ h3 {
   top: 1rem;
   background: #fff;
   padding: 0.5rem 0.75rem;
-  z-index: 10;
+  z-index: 30;
 }
 
-/* Header */
+/* Header: stays at the top while scrolling, over a frosted background.
+   On phones the menu wraps, so there it scrolls away with the page. */
+.site-header {
+  position: relative;
+  top: 0;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.85);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+
+@media (min-width: 48rem) {
+  .site-header {
+    position: sticky;
+  }
+}
+
+.site-header.scrolled {
+  border-bottom-color: var(--line);
+}
+
 .site-header .wrap {
   display: flex;
   flex-wrap: wrap;
@@ -356,5 +393,16 @@ table.plain td:nth-child(2) {
 
   .site-footer .wrap {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
   }
 }

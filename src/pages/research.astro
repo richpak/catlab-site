@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { allNews, loadData } from '../lib/data.js';
+import { allNews, loadData, slug } from '../lib/data.js';
 
 const { themes } = loadData('research');
 const { dissertations, theses } = loadData('theses');
@@ -25,7 +25,7 @@ const postLink = (start) => {
   <div class="themes">
     {
       themes.map((t, i) => (
-        <section class="theme">
+        <section class="theme" id={slug(t.title)}>
           <div>
             <span class="num">0{i + 1}</span>
             <h2>{t.title}</h2>
@@ -34,14 +34,17 @@ const postLink = (start) => {
             {t.text.map((p) => (
               <p>{p}</p>
             ))}
-            <h3>Selected papers</h3>
-            <ul>
-              {t.papers.map((p) => (
-                <li>
-                  <a href={postLink(p.post)}>{p.label}</a>
-                </li>
-              ))}
-            </ul>
+            <div class="papers">
+              <h3>Selected papers</h3>
+              <ul>
+                {t.papers.map((p) => (
+                  <li>
+                    <a href={postLink(p.post)}>{p.title}</a>
+                    <span>{p.cite}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
       ))
@@ -115,21 +118,52 @@ const postLink = (start) => {
   .theme p {
     margin: 0 0 1rem;
   }
-  .theme h3 {
-    font-size: 0.9rem;
-    letter-spacing: 0;
-    color: var(--muted);
-    font-weight: 600;
-    margin: 1.5rem 0 0.4rem;
+  .papers {
+    margin-top: 1.75rem;
+    padding: 1.1rem 1.25rem 1.2rem;
+    background: var(--soft);
+    border-radius: calc(var(--radius) * 0.75);
   }
-  .theme ul {
+  .papers h3 {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 0.7rem;
+  }
+  .papers ul {
     list-style: none;
     margin: 0;
     padding: 0;
-    font-size: 0.97rem;
   }
-  .theme li {
-    margin-bottom: 0.3rem;
+  .papers li {
+    padding: 0.65rem 0;
+    border-top: 1px solid var(--line);
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+  .papers li:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .papers li:last-child {
+    padding-bottom: 0;
+  }
+  .papers a {
+    display: block;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .papers a:hover {
+    color: var(--accent);
+  }
+  .papers span {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.82rem;
+    color: var(--muted);
   }
   .notes {
     grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));

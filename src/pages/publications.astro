@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import { inlineMd, loadData } from '../lib/data.js';
+import { citationHtml, inlineMd, loadData } from '../lib/data.js';
 
 const { intro, books, publications } = loadData('publications');
 const covers = import.meta.glob('../assets/books/*', { eager: true, import: 'default' });
@@ -62,7 +62,7 @@ const sections = [
             <h3>{year}</h3>
             <ul>
               {items.map((p) => (
-                <li set:html={inlineMd(p.citation)} />
+                <li set:html={citationHtml(p.citation)} />
               ))}
             </ul>
           </div>
@@ -191,6 +191,25 @@ const sections = [
   }
   .year li :global(strong) {
     font-weight: 600;
+  }
+  .year li :global(.chip) {
+    display: inline-block;
+    margin-left: 0.25rem;
+    padding: 0.05rem 0.55rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.5;
+    color: var(--accent);
+    text-decoration: none;
+    vertical-align: 0.1em;
+  }
+  .year li :global(.chip:hover) {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #fff;
   }
   @media (max-width: 40rem) {
     .year {

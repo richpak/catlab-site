@@ -1,5 +1,5 @@
 # Add a new paper at the top of the publications list.
-# type is paper or proceeding. The citation is Markdown: **bold**, *italic*, [link text](url).
+# type is paper or proceeding. year is a number, or a word such as Accepted for a paper not yet out. The citation is Markdown: **bold**, *italic*, [link text](url).
 intro: Titles that are links open a PDF or the publisher page. Please [email Richard Pak](mailto:richpak@clemson.edu) for reprints that are not linked below.
 books:
   - title: "Living with Robots: Emerging Issues on the Psychological and Social Implications of Robotics"
@@ -28,6 +28,9 @@ books:
     image: cover-240x400.jpg
 publications:
   - type: paper
+    year: Accepted
+    citation: 'Burgoyne, A. P., Pak, R., Draheim, C., Sibley, C., Coyne, J. T., Melick, S. R., & Engle, R. W. (accepted). **Effects of individual differences in practice on the reliability and validity of three-minute "squared" cognitive tests.** *Journal of Experimental Psychology: General*.'
+  - type: paper
     year: 2026
     citation: Pak, R., Rovira, E., McLaughlin, A. C., & Engle, R. W. (2026). **Calibrating reliance on generative AI without feedback.** *Technology, Mind, and Behavior*. [https://doi.org/10.1037/tmb0000249](https://doi.org/10.1037/tmb0000249)
   - type: paper
@@ -35,10 +38,28 @@ publications:
     citation: Pak, R., McLaughlin, A., Rovira, E., & Engle, R. (2026). **When do students seek AI help? Exploring within-person and between-person differences.** *Journal of Psychology and AI*, *2*(1). [https://doi.org/10.1080/29974100.2026.2763223](https://doi.org/10.1080/29974100.2026.2763223)
   - type: paper
     year: 2026
-    citation: Textor, C., Pak, R., McLaughlin, A. C., & Engle, R. (2026). **A new look at the relationship between individual differences in cognitive abilities and automation-assisted performance.** *Human Factors*. [https://doi.org/10.1177/00187208261485051](https://doi.org/10.1177/00187208261485051)
+    citation: Textor, C., Pak, R., McLaughlin, A. C., & Engle, R. W. (2026). **What does automation automate? A new look at the relationship between automation and individual differences in cognitive abilities.** *Human Factors*. [https://doi.org/10.1177/00187208261485051](https://doi.org/10.1177/00187208261485051)
   - type: paper
     year: 2026
     citation: "Pak, R., Rovira, E., & McLaughlin, A. (2026). **GenAI as complete cognitive automation for untrained users at population scale: implications for human factors and ergonomics.** *Ergonomics*, 1–14. [https://doi.org/10.1080/00140139.2026.2686284](https://doi.org/10.1080/00140139.2026.2686284)"
+  - type: paper
+    year: 2026
+    citation: "Ku, C., McLaughlin, A. C., Pak, R., & Engle, R. W. (2026). **Cognitive abilities and trust calibration: Understanding individual differences in automation trust dynamics.** *Applied Ergonomics, 140*, 104912. [https://doi.org/10.1016/j.apergo.2026.104912](https://doi.org/10.1016/j.apergo.2026.104912)"
+  - type: paper
+    year: 2025
+    citation: Draheim, C., Herdener, N., Rovira, E., Melick, S. R., Pak, R., Coyne, J. T., & Sibley, C. (2025). **Investigating transfer of input device practice on psychomotor performance in an aviation selection test.** *Human Factors, 68*(1), 28–41. [https://doi.org/10.1177/00187208251355828](https://doi.org/10.1177/00187208251355828)
+  - type: paper
+    year: 2025
+    citation: "Schelble, B. G., Textor, C., Zhang, R., Lopez, J., Taverez, N., Ku, C., McNeese, N. J., Pak, R., Freeman, G., Tossell, C., & de Visser, E. J. (2025). **Addressing the role of context on trust in human-AI teams: the influence of team role and violation type in high-risk tasks.** *Ergonomics*, 1–21. [https://doi.org/10.1080/00140139.2025.2570300](https://doi.org/10.1080/00140139.2025.2570300)"
+  - type: paper
+    year: 2025
+    citation: Guyton, Z., Pak, R., & Rovira, E. (2025). **The role of automation etiquette and task-criticality on performance, workload, automation reliance, and user confidence.** *Applied Ergonomics, 125*, 104430. [https://doi.org/10.1016/j.apergo.2024.104430](https://doi.org/10.1016/j.apergo.2024.104430)
+  - type: paper
+    year: 2025
+    citation: Burgoyne, A. P., Mashburn, C. A., Tsukahara, J. S., Pak, R., Coyne, J. T., Foroughi, C. K., Sibley, C., Drollinger, S. M., & Engle, R. W. (2025). **Attention control measures improve the prediction of performance in Navy trainees.** *International Journal of Selection and Assessment, 33*(1). [https://doi.org/10.1111/ijsa.12510](https://doi.org/10.1111/ijsa.12510)
+  - type: paper
+    year: 2024
+    citation: Pak, R., Rovira, E., & McLaughlin, A. C. (2024). **Polite AI mitigates user susceptibility to AI chatbot hallucinations.** *Ergonomics, 68*(10), 1735–1745. [https://doi.org/10.1080/00140139.2024.2434604](https://doi.org/10.1080/00140139.2024.2434604)
   - type: paper
     year: 2024
     citation: "Mashburn, C. A., Burgoyne, A. P., Tsukahara, J. S., Pak, R., Coyne, J. T., Sibley, C., … & Engle, R. W. (2024). **[Knowledge, attention, and psychomotor ability: A latent variable approach to understanding individual differences in simulated work performance](https://englelab.gatech.edu/articles/2024/Mashburn%20et%20al_2024_Intelligence.pdf).** *Intelligence*, *104*, 101835."

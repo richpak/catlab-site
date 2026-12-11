@@ -1,54 +1,75 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import study from '../assets/research-study.png';
-import funding from '../assets/funding.png';
-import { loadData } from '../lib/data.js';
+import { allNews, loadData } from '../lib/data.js';
 
+const { themes } = loadData('research');
 const { dissertations, theses } = loadData('theses');
+const news = await allNews();
+// Finds the news post whose file name starts with the given text.
+const postLink = (start) => {
+  const post = news.find((p) => p.id.startsWith(start));
+  if (!post) throw new Error(`research.yaml: no news post starts with "${start}"`);
+  return `/news/${post.id}/`;
+};
 ---
 
-<Base title="Research" description="Research at the CAT Lab on human interaction with automation and autonomous systems.">
+<Base title="Research" description="Research at the CAT Lab on how people work with automation and generative AI: individual differences, reliance, trust, and measuring cognitive abilities.">
   <div class="page-head">
     <h1>Research</h1>
-    <p class="lede">We study the factors that affect how people perceive and behave with automation, including AI and robots.</p>
+    <p class="lede">
+      Automation now reaches far beyond trained operators. Generative AI gives almost anyone complete answers on almost
+      any topic. We study what that means for how people think, decide, and trust.
+    </p>
   </div>
 
-  <div class="two-col">
-    <div class="prose">
-      <h2>Human interaction with autonomous systems</h2>
+  <div class="themes">
+    {
+      themes.map((t, i) => (
+        <section class="theme">
+          <div>
+            <span class="num">0{i + 1}</span>
+            <h2>{t.title}</h2>
+          </div>
+          <div>
+            {t.text.map((p) => (
+              <p>{p}</p>
+            ))}
+            <h3>Selected papers</h3>
+            <ul>
+              {t.papers.map((p) => (
+                <li>
+                  <a href={postLink(p.post)}>{p.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ))
+    }
+  </div>
+  <p><a class="more" href="/publications/">See all publications →</a></p>
+
+  <div class="grid notes">
+    <div class="card">
+      <h3>Funding</h3>
       <p>
-        Automation is “the execution by a machine agent (usually a computer) of a function that was previously carried
-        out by a human” (Parasuraman &amp; Riley, 1997). Examples of automation include global positioning systems (GPS)
-        that tell a driver the best path to take, or medical and health decision aids that analyze a myriad of factors
-        and instruct the doctor or patient on the best course of action to follow.
+        Our current project,{' '}
+        <a href={postLink('2024-08-27')}>Understanding the role of attention control in human-autonomy collaboration</a>,
+        is funded by the National Science Foundation (2024–2028).
       </p>
-      <p>Our current research on this topic is examining the factors that affect how users perceive and behave with automation, including robots:</p>
-      <ul>
-        <li>Individual and age differences that affect trust and performance with automated technology</li>
-        <li>How the design or appearance of the technology affects trust with automated technology</li>
-        <li>Reducing or eliminating individual and age differences in performance with automated technology through design</li>
-      </ul>
       <p>
-        See recently published research on the <a href="/publications/">Publications</a> page. Dr. Pak also discussed the
-        lab’s automation research on Clemson’s web series{' '}
-        <a href="/news/2016-02-01-dr-pak-discusses-automation-on-clemson-web-video-series-on-the-table/">On the Table</a>.
+        Our research has also been funded by the Office of Naval Research, the Air Force Office of Scientific Research,
+        Deere &amp; Company, and Google.
       </p>
     </div>
-    <aside>
-      <figure>
-        <Image src={study} alt="An older adult taking part in a study at a computer" widths={[400, 800]} sizes="(max-width: 56rem) 100vw, 24rem" />
-        <figcaption>An older adult in a study</figcaption>
-      </figure>
-      <div class="card funding">
-        <h3>Funding</h3>
-        <p>
-          Our research in human factors has been or is currently funded by industry and government, including Google,
-          John Deere, and the Air Force Office of Scientific Research.
-        </p>
-        <Image src={funding} alt="Logos of funding organizations" width={220} />
-      </div>
-    </aside>
+    <div class="card">
+      <h3>Earlier work</h3>
+      <p>
+        Earlier research in the lab focused on aging and technology. We studied how older adults use and trust
+        automation, robots, and displays. Our <a href="/publications/#books">books</a> summarize that work, including{' '}
+        <em>Designing Displays for Older Adults</em> and <em>Aging, Technology and Health</em>.
+      </p>
+    </div>
   </div>
 
   <div class="section-head">
@@ -71,40 +92,66 @@ const { dissertations, theses } = loadData('theses');
 </Base>
 
 <style>
-  .two-col {
+  .themes {
+    border-top: 2px solid var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .theme {
     display: grid;
-    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-    gap: 3rem;
-    align-items: start;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+    gap: 1rem 3rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--line);
   }
-  .two-col h2 {
-    margin-top: 0;
+  .num {
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: var(--accent);
   }
-  aside figure {
-    margin: 0 0 1.5rem;
+  .theme h2 {
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    margin: 0.4rem 0 0;
   }
-  aside img {
-    display: block;
-    border-radius: var(--radius);
+  .theme p {
+    margin: 0 0 1rem;
   }
-  aside figcaption {
-    font-size: 0.88rem;
+  .theme h3 {
+    font-size: 0.9rem;
+    letter-spacing: 0;
     color: var(--muted);
-    margin-top: 0.4rem;
+    font-weight: 600;
+    margin: 1.5rem 0 0.4rem;
   }
-  .funding h3 {
+  .theme ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.97rem;
+  }
+  .theme li {
+    margin-bottom: 0.3rem;
+  }
+  .notes {
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    margin-top: 3.5rem;
+  }
+  .notes h3 {
     margin-top: 0;
   }
-  .funding p {
-    font-size: 0.97rem;
+  .notes p {
+    margin: 0 0 0.75rem;
+    font-size: 0.98rem;
+  }
+  .notes p:last-child {
+    margin-bottom: 0;
   }
   table td:first-child {
     white-space: nowrap;
   }
-  @media (max-width: 56rem) {
-    .two-col {
+  @media (max-width: 52rem) {
+    .theme {
       grid-template-columns: 1fr;
-      gap: 1.5rem;
+      padding: 2rem 0;
     }
     table td:first-child {
       white-space: normal;

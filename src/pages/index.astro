@@ -7,20 +7,7 @@ import { allNews, loadData } from '../lib/data.js';
 
 const news = (await allNews()).slice(0, 5);
 const people = loadData('people');
-const themes = [
-  {
-    title: 'Individual differences',
-    text: 'How differences in attention, working memory, and age affect trust in and performance with automated technology.',
-  },
-  {
-    title: 'Design and trust',
-    text: 'How the design or appearance of a technology, from its etiquette to its humanness, shapes how much people trust it.',
-  },
-  {
-    title: 'Working with AI',
-    text: 'How people decide when to rely on AI, robots, and decision support systems, and how design can help them rely on it well.',
-  },
-];
+const { themes } = loadData('research');
 ---
 
 <Base>
@@ -47,13 +34,13 @@ const themes = [
     <h2>What we study</h2>
     <a class="more" href="/research/">More about our research →</a>
   </div>
-  <div class="grid grid-3">
+  <div class="grid themes">
     {
       themes.map((t, i) => (
         <div class="card theme">
           <span class="num">0{i + 1}</span>
           <h3>{t.title}</h3>
-          <p>{t.text}</p>
+          <p>{t.short}</p>
         </div>
       ))
     }
@@ -129,6 +116,9 @@ const themes = [
     margin-top: 0.6rem;
     font-size: 0.85rem;
     color: var(--muted);
+  }
+  .themes {
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
   }
   .num {
     font-weight: 800;

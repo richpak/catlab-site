@@ -1,0 +1,43 @@
+# Research themes, shown on the Research page and (title + short) on the home page.
+# Each paper links to its news post: "post" is the start of that post's file name in src/content/news/.
+themes:
+  - title: Who works well with automation
+    short: Which cognitive abilities, such as attention control, explain why some people perform better with and place better-calibrated trust in automation.
+    text:
+      - People differ in how well they work with automated systems. We study which cognitive abilities explain those differences. Attention control is a main focus. Attention control is the ability to keep attention on what matters and to resist distraction. We also measure working memory and fluid intelligence.
+      - Recent studies ask which abilities different levels of automation support. They also ask how abilities shape the way a person's trust recovers after a system makes mistakes. This work is funded by the National Science Foundation, in collaboration with Randall Engle at Georgia Tech.
+    papers:
+      - { label: "Textor, Pak, McLaughlin, & Engle (2026), Human Factors", post: "2026-09-23" }
+      - { label: "Ku, McLaughlin, Pak, & Engle (2026), Applied Ergonomics", post: "2026-10-30" }
+      - { label: "Pak, McLaughlin, & Engle (2023), Human Factors", post: "2023-02-28" }
+
+  - title: Relying on generative AI
+    short: When people turn to AI for help, how they adjust their reliance on answers they cannot check, and how an AI's tone affects whether they catch its mistakes.
+    text:
+      - Generative AI gives complete answers to untrained users on almost any topic. Most of what is known about automation comes from trained operators who work in narrow domains. It is an open question how much of that knowledge applies to generative AI.
+      - We run experiments on when people choose to ask an AI for help. We study how people adjust their reliance on an AI when they cannot check whether its answers were right. We also test whether an AI's tone changes how well people catch its mistakes.
+    papers:
+      - { label: "Pak, Rovira, & McLaughlin (2026), Ergonomics", post: "2026-06-09" }
+      - { label: "Pak, Rovira, McLaughlin, & Engle (2026), Technology, Mind, and Behavior", post: "2026-12-10" }
+      - { label: "Pak, McLaughlin, Rovira, & Engle (2026), Journal of Psychology and AI", post: "2026-11-17" }
+      - { label: "Pak, Rovira, & McLaughlin (2024), Ergonomics", post: "2024-11-29-polite" }
+
+  - title: Trust, etiquette, and repair
+    short: How a system's manner, and what it does after an error, shape people's trust, reliance, and confidence.
+    text:
+      - Trust shapes whether people use automation well. We study how a system's etiquette, meaning the manner in which it communicates, affects performance, reliance, and confidence.
+      - We also study trust repair, which is what a system can do after an error to restore trust. Our theoretical model explains why a repair strategy can work for some systems, situations, and people but not for others.
+    papers:
+      - { label: "Guyton, Pak, & Rovira (2025), Applied Ergonomics", post: "2024-12-04" }
+      - { label: "Pak & Rovira (2023), Theoretical Issues in Ergonomics Science", post: "2023-08-16-a-theoretical" }
+      - { label: "de Visser, Pak, & Shaw (2018), Ergonomics", post: "2018-03-26" }
+
+  - title: Measuring abilities
+    short: Short, reliable tests of attention control, and how well they predict performance in real-world settings such as military training.
+    text:
+      - Research on individual differences depends on good measures. With Randall Engle's lab at Georgia Tech, we develop and test short measures of attention control. The three "Squared" tasks each take about three minutes, and they are reliable and practical to use outside the laboratory.
+      - We also test how well these measures predict real-world outcomes. One example is training success for Navy air traffic controllers and flight officers.
+    papers:
+      - { label: "Burgoyne, Tsukahara, Mashburn, Pak, & Engle (2023), Journal of Experimental Psychology: General", post: "2023-05-02" }
+      - { label: "Burgoyne et al. (2025), International Journal of Selection and Assessment", post: "2024-11-29-attention" }
+      - { label: "Mashburn et al. (2024), Intelligence", post: "2024-06-14" }

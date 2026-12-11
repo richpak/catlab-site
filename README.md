@@ -12,6 +12,7 @@ Every push to the `main` branch rebuilds and publishes the site.
 | Add a publication | Add an entry at the top of the list in `src/data/publications.yaml`. |
 | Add or move a lab member | `src/data/people.yaml` |
 | Add a thesis or dissertation | `src/data/theses.yaml` |
+| Change the research themes | `src/data/research.yaml` |
 | Add a picture | Put the image in `src/assets/pictures/` and add it to `src/data/pictures.yaml`. |
 | Add a PDF | Put the PDF in `public/files/` and link to it as `/files/name.pdf`. |
 | Change page text | The pages are in `src/pages/`. |

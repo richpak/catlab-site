@@ -1,0 +1,149 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import labPhoto from '../assets/lab-2022.jpeg';
+import { allNews, formatDate, loadData } from '../lib/data.js';
+
+const news = (await allNews()).slice(0, 6);
+const people = loadData('people');
+const themes = [
+  {
+    title: 'Individual differences',
+    text: 'How differences in attention, working memory, and age affect trust in and performance with automated technology.',
+  },
+  {
+    title: 'Design and trust',
+    text: 'How the design or appearance of a technology, from its etiquette to its humanness, shapes how much people trust it.',
+  },
+  {
+    title: 'Working with AI',
+    text: 'How people decide when to rely on AI, robots, and decision support systems, and how design can help them rely on it well.',
+  },
+];
+---
+
+<Base>
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Clemson University · Department of Psychology</p>
+      <h1>We study how people think about, trust, and work with automated technology.</h1>
+      <p class="lede">
+        The CAT Lab conducts human factors research on how human capabilities and limitations affect our ability to
+        interact with autonomous technologies such as AI, robots, and decision support systems.
+      </p>
+      <p class="hero-links">
+        <a class="button" href="/research/">Our research</a>
+        <a href="/publications/">Publications</a>
+      </p>
+    </div>
+    <figure>
+      <Image src={labPhoto} alt="Four lab members seated at a table in the lab" widths={[480, 800, 1024]} sizes="(max-width: 56rem) 100vw, 34rem" loading="eager" />
+      <figcaption>2022: Jada Lester, Connie Ku, Heather Watkins, Richard Pak</figcaption>
+    </figure>
+  </section>
+
+  <div class="section-head">
+    <h2>What we study</h2>
+    <a class="more" href="/research/">More about our research →</a>
+  </div>
+  <div class="grid grid-3">
+    {
+      themes.map((t) => (
+        <div class="card">
+          <h3>{t.title}</h3>
+          <p>{t.text}</p>
+        </div>
+      ))
+    }
+  </div>
+  <p class="prose after-grid">
+    Our research is informed by and creates fundamental, generalizable knowledge that enhances things we use every day.
+  </p>
+
+  <div class="section-head">
+    <h2>Latest news</h2>
+    <a class="more" href="/news/">All news →</a>
+  </div>
+  <ul class="news-list">
+    {
+      news.map((post) => (
+        <li>
+          <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
+          <span>
+            {post.data.kind === 'publication' && <span class="tag">Published</span>}
+            <a href={`/news/${post.id}/`}>{post.data.title}</a>
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="section-head">
+    <h2>People</h2>
+    <a class="more" href="/people/">Everyone, past and present →</a>
+  </div>
+  <p class="prose">
+    <a href="/people/richard-pak/">Richard Pak</a> is the lab director. Graduate students working in the lab:{' '}
+    {people.current.map((p) => p.name).join(' and ')}. See some <a href="/pictures/">pictures</a> of past lab members
+    and activities.
+  </p>
+</Base>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 3rem;
+    align-items: center;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+  }
+  .hero figure {
+    margin: 0;
+  }
+  .hero img {
+    display: block;
+    width: 100%;
+    border-radius: 6px;
+  }
+  .hero figcaption {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-top: 0.5rem;
+  }
+  .hero-links {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin: 1.75rem 0 0;
+  }
+  .button {
+    background: var(--navy);
+    color: #fff;
+    text-decoration: none;
+    padding: 0.6rem 1.15rem;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  .button:hover {
+    background: var(--accent);
+    color: #fff;
+  }
+  .card h3 {
+    margin-top: 0;
+  }
+  .card p {
+    margin: 0;
+  }
+  .after-grid {
+    margin-top: 1.5rem;
+    color: var(--muted);
+  }
+  @media (max-width: 56rem) {
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+</style>

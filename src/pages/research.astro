@@ -1,0 +1,113 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import study from '../assets/research-study.png';
+import funding from '../assets/funding.png';
+import { loadData } from '../lib/data.js';
+
+const { dissertations, theses } = loadData('theses');
+---
+
+<Base title="Research" description="Research at the CAT Lab on human interaction with automation and autonomous systems.">
+  <div class="page-head">
+    <h1>Research</h1>
+    <p class="lede">We study the factors that affect how people perceive and behave with automation, including AI and robots.</p>
+  </div>
+
+  <div class="two-col">
+    <div class="prose">
+      <h2>Human interaction with autonomous systems</h2>
+      <p>
+        Automation is “the execution by a machine agent (usually a computer) of a function that was previously carried
+        out by a human” (Parasuraman &amp; Riley, 1997). Examples of automation include global positioning systems (GPS)
+        that tell a driver the best path to take, or medical and health decision aids that analyze a myriad of factors
+        and instruct the doctor or patient on the best course of action to follow.
+      </p>
+      <p>Our current research on this topic is examining the factors that affect how users perceive and behave with automation, including robots:</p>
+      <ul>
+        <li>Individual and age differences that affect trust and performance with automated technology</li>
+        <li>How the design or appearance of the technology affects trust with automated technology</li>
+        <li>Reducing or eliminating individual and age differences in performance with automated technology through design</li>
+      </ul>
+      <p>
+        See recently published research on the <a href="/publications/">Publications</a> page. Dr. Pak also discussed the
+        lab’s automation research on Clemson’s web series{' '}
+        <a href="/news/2016-02-01-dr-pak-discusses-automation-on-clemson-web-video-series-on-the-table/">On the Table</a>.
+      </p>
+    </div>
+    <aside>
+      <figure>
+        <Image src={study} alt="An older adult taking part in a study at a computer" widths={[400, 800]} sizes="(max-width: 56rem) 100vw, 24rem" />
+        <figcaption>An older adult in a study</figcaption>
+      </figure>
+      <div class="card funding">
+        <h3>Funding</h3>
+        <p>
+          Our research in human factors has been or is currently funded by industry and government, including Google,
+          John Deere, and the Air Force Office of Scientific Research.
+        </p>
+        <Image src={funding} alt="Logos of funding organizations" width={220} />
+      </div>
+    </aside>
+  </div>
+
+  <div class="section-head">
+    <h2>Student research</h2>
+  </div>
+  <h3>Dissertations</h3>
+  <table class="plain">
+    <thead><tr><th>Student</th><th>Year</th><th>Title</th></tr></thead>
+    <tbody>
+      {dissertations.map((t) => <tr><td>{t.student}</td><td>{t.year}</td><td>{t.title}</td></tr>)}
+    </tbody>
+  </table>
+  <h3>Master’s theses</h3>
+  <table class="plain">
+    <thead><tr><th>Student</th><th>Year</th><th>Title</th></tr></thead>
+    <tbody>
+      {theses.map((t) => <tr><td>{t.student}</td><td>{t.year}</td><td>{t.title}</td></tr>)}
+    </tbody>
+  </table>
+</Base>
+
+<style>
+  .two-col {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 3rem;
+    align-items: start;
+  }
+  .two-col h2 {
+    margin-top: 0;
+  }
+  aside figure {
+    margin: 0 0 1.5rem;
+  }
+  aside img {
+    display: block;
+    border-radius: 6px;
+  }
+  aside figcaption {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-top: 0.4rem;
+  }
+  .funding h3 {
+    margin-top: 0;
+  }
+  .funding p {
+    font-size: 0.97rem;
+  }
+  table td:first-child {
+    white-space: nowrap;
+  }
+  @media (max-width: 56rem) {
+    .two-col {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    table td:first-child {
+      white-space: normal;
+    }
+  }
+</style>

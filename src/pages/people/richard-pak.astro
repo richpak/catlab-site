@@ -1,0 +1,106 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import photo from '../../assets/richard-pak.png';
+---
+
+<Base title="Richard Pak" description="Richard Pak, PhD, is a professor of psychology at Clemson University and director of the CAT Lab.">
+  <div class="bio">
+    <div class="prose">
+      <p class="eyebrow">Lab Director</p>
+      <h1>Richard Pak, PhD</h1>
+      <ul class="roles">
+        <li>Professor, <a href="https://www.clemson.edu/cbshs/departments/psychology/">Clemson University Department of Psychology</a></li>
+        <li>Director, <a href="https://www.clemson.edu/cbshs/departments/psychology/hfi/">Clemson Human Factors Institute</a></li>
+        <li>Faculty Associate, <a href="http://www.clemson.edu/centers-institutes/aging">Institute for Engaged Aging</a></li>
+        <li>Fellow, Human Factors and Ergonomics Society</li>
+        <li>Fellow, American Psychological Association</li>
+      </ul>
+      <p>
+        Dr. Pak is a professor of psychology and director of the Clemson Human Factors Institute. His primary research
+        interests center on the psychological factors surrounding the design and use of autonomous technology.
+      </p>
+      <p>
+        Machines that exhibit autonomy will increasingly become prevalent in all facets of daily life and may have an
+        unusually large impact on the daily functioning of older adults by assisting their health, transportation, or
+        even employment. Thus, it is imperative that we design autonomous machines to be understandable and usable for
+        people of all ages.
+      </p>
+      <p class="links">
+        <a href="https://clemson.box.com/s/9adwbuy01pioc9mwqcc7t2zybsmue20f">Curriculum vitae (PDF)</a>
+        <a href="http://scholar.google.com/citations?user=Zhu3_2MAAAAJ">Google Scholar profile</a>
+        <a href="/publications/">Lab publications</a>
+      </p>
+
+      <h2>Research interests</h2>
+      <ul>
+        <li>Individual differences in attention and working memory</li>
+        <li>Human-automation interaction</li>
+        <li>Human-robot interaction</li>
+      </ul>
+
+      <h2>Education</h2>
+      <ul>
+        <li>Ph.D., Psychology, Georgia Institute of Technology, 2005</li>
+        <li>M.S., Psychology, Georgia Institute of Technology, 2001</li>
+        <li>B.S., Applied Psychology, Georgia Institute of Technology, 1997</li>
+      </ul>
+    </div>
+    <aside>
+      <Image src={photo} alt="Richard Pak" width={262} />
+      <div class="card">
+        <h3>Contact</h3>
+        <p>
+          <a href="mailto:richpak@clemson.edu">richpak@clemson.edu</a><br />
+          Brackett Hall, 410b<br />
+          864-656-1584
+        </p>
+      </div>
+    </aside>
+  </div>
+</Base>
+
+<style>
+  .bio {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    gap: 3.5rem;
+    align-items: start;
+  }
+  .roles {
+    list-style: none;
+    padding: 0;
+    color: var(--muted);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.5rem;
+  }
+  aside img {
+    display: block;
+    border-radius: 6px;
+    margin-bottom: 1.25rem;
+  }
+  aside h3 {
+    margin-top: 0;
+  }
+  aside p {
+    margin: 0;
+  }
+  @media (max-width: 52rem) {
+    .bio {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    aside {
+      order: -1;
+      display: flex;
+      gap: 1.25rem;
+      align-items: start;
+    }
+    aside img {
+      width: 7rem;
+    }
+  }
+</style>

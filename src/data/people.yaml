@@ -1,0 +1,52 @@
+# Lab members. Add a new student under "current".
+# When a student graduates, move the entry to the top of "alumni" and add the degree.
+director:
+  name: Richard Pak
+  degree: PhD
+  role: Lab Director
+  title: Professor of Psychology, Clemson University
+
+current:
+  - name: Kavya Chandrasekar
+    role: Graduate Student
+  - name: Jakai Lindquist
+    role: Graduate Student
+
+alumni:
+  - { name: Connie Ku, degree: "PhD 2026, MS 2024" }
+  - { name: Heather Watkins, degree: "PhD 2025, MS 2021" }
+  - { name: Jada Lester, degree: "MS 2024", now: West Point Military Academy }
+  - { name: Claire Textor, degree: "PhD 2023, MS 2020", now: Battelle }
+  - { name: Zach Guyton, degree: "MS 2021", now: Georgia Tech Research Institute }
+  - { name: Jeremy Lopez, degree: "MS 2019" }
+  - { name: Dan Quinn, degree: "MS 2018" }
+  - { name: Will Leidheiser, degree: "MS 2016" }
+  - { name: Jessica Branyon, degree: "MS 2016" }
+  - { name: Natalee Baldwin, degree: "MS 2014" }
+  - { name: Brock Bass, degree: "MS 2013" }
+  - { name: Nicole Fink, degree: "PhD 2013, MS 2010" }
+  - { name: Jeremy Mendel, degree: "PhD 2012, MS 2010", now: Google }
+  - { name: Margaux Price, degree: "PhD 2012, MS 2010" }
+  - { name: Oliver Sack, note: Visiting scholar }
+
+undergraduates:
+  - { name: Kayla Brennan }
+  - { name: Meghan Goodwin }
+  - { name: Nicole Schutte }
+  - { name: Jerry Huffman }
+  - { name: Spencer Kohn }
+  - { name: Lindsay Sturre, note: "undergraduate researcher, then a graduate student at Cal State Long Beach" }
+  - { name: Erin Hentschel, note: undergraduate researcher }
+  - { name: Kimberly Ellen LaPiene, note: "visiting summer REU student, 2010" }
+  - { name: Stephanie Chastang, note: "visiting summer REU student, 2010" }
+  - { name: Michael Johnston, note: "undergraduate researcher, 2008–2010" }
+  - { name: Casey Tunstall, note: "undergraduate researcher, 2009–2010" }
+  - { name: Abe Webber, note: "undergraduate researcher, 2007–2010" }
+  - { name: Mason Couvillion, note: "undergraduate researcher, 2008" }
+  - { name: Taylor Barrykneece, note: "undergraduate researcher, 2008" }
+  - { name: Mary-Kate McLaughlin, note: "undergraduate researcher, 2008" }
+  - { name: Guilluame Steinmetz, note: "international exchange student, 2008" }
+  - { name: Lindsey Davies, note: "visiting summer REU student, 2008" }
+  - { name: Amanda Trujillo, note: "undergraduate researcher, then a graduate student at North Carolina State University" }
+  - { name: Mary-Catherine McClain, note: "visiting summer REU student, 2007, then a graduate student at Florida State" }
+  - { name: Abby Mook, note: "visiting REU student, summer 2006, then a graduate student at Indiana University" }

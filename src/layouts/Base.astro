@@ -1,0 +1,102 @@
+---
+import '@fontsource-variable/newsreader';
+import '@fontsource-variable/source-sans-3';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  plain?: boolean;
+}
+
+const site = 'Cognition and Automated Technology Lab';
+const {
+  title,
+  description = 'The CAT Lab at Clemson University studies how people think about, trust, and work with automated technology such as AI and robots.',
+  plain = false,
+} = Astro.props;
+const fullTitle = title ? `${title} · CAT Lab` : `CAT Lab · ${site}`;
+const nav = [
+  ['Research', '/research/'],
+  ['People', '/people/'],
+  ['Publications', '/publications/'],
+  ['News', '/news/'],
+  ['Pictures', '/pictures/'],
+];
+const here = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {plain && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={new URL(here, Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="CAT Lab news" href="/rss.xml" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">
+          <strong>CAT Lab</strong>
+          <span>Cognition and Automated Technology</span>
+        </a>
+        {
+          !plain && (
+            <nav class="site-nav" aria-label="Main">
+              {nav.map(([label, href]) => (
+                <a href={href} aria-current={here.startsWith(href) ? 'page' : undefined}>
+                  {label}
+                </a>
+              ))}
+            </nav>
+          )
+        }
+      </div>
+    </header>
+    <main id="main">
+      <div class="wrap">
+        <slot />
+      </div>
+    </main>
+    {
+      !plain && (
+        <footer class="site-footer" id="contact">
+          <div class="wrap">
+            <div>
+              <h2>Contact</h2>
+              <p>
+                Richard Pak, Lab Director
+                <br />
+                <a href="mailto:richpak@clemson.edu">richpak@clemson.edu</a>
+                <br />
+                864-656-1584
+              </p>
+            </div>
+            <div>
+              <h2>Find us</h2>
+              <p>
+                Brackett Hall, 410b
+                <br />
+                <a href="https://www.clemson.edu/cbshs/departments/psychology/">Department of Psychology</a>
+                <br />
+                Clemson University
+              </p>
+            </div>
+            <p class="fine">
+              © {new Date().getFullYear()} Cognition and Automated Technology Lab, Clemson University. <a href="/rss.xml">News feed</a>
+            </p>
+          </div>
+        </footer>
+      )
+    }
+  </body>
+</html>

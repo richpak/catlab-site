@@ -1,0 +1,130 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import photo from '../../assets/richard-pak.png';
+import { loadData } from '../../lib/data.js';
+
+const people = loadData('people');
+const initials = (name) =>
+  name
+    .split(/\s+/)
+    .map((w) => w[0])
+    .slice(0, 2)
+    .join('');
+const line = (p) => [p.degree, p.note, p.now && `now at ${p.now}`].filter(Boolean).join(', ');
+---
+
+<Base title="People" description="Current and past members of the CAT Lab at Clemson University.">
+  <div class="page-head">
+    <h1>People</h1>
+  </div>
+
+  <div class="grid current">
+    <a class="card person director" href="/people/richard-pak/">
+      <Image src={photo} alt="Richard Pak" width={96} height={96} class="avatar" fit="cover" position="top" />
+      <div>
+        <p class="eyebrow">{people.director.role}</p>
+        <h3>{people.director.name}, {people.director.degree}</h3>
+        <p>{people.director.title}</p>
+      </div>
+    </a>
+    {
+      people.current.map((p) => (
+        <div class="card person">
+          <span class="avatar initials" aria-hidden="true">{initials(p.name)}</span>
+          <div>
+            <p class="eyebrow">{p.role}</p>
+            <h3>{p.name}</h3>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="section-head"><h2>Past graduate students</h2></div>
+  <ul class="roster">
+    {
+      people.alumni.map((p) => (
+        <li>
+          <strong>{p.name}</strong>
+          {line(p) && <span>{line(p)}</span>}
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="section-head"><h2>Past undergraduate students</h2></div>
+  <ul class="roster">
+    {
+      people.undergraduates.map((p) => (
+        <li>
+          <strong>{p.name}</strong>
+          {line(p) && <span>{line(p)}</span>}
+        </li>
+      ))
+    }
+  </ul>
+  <p class="prose"><a href="/pictures/">See pictures of past lab groups and activities →</a></p>
+</Base>
+
+<style>
+  .current {
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  }
+  .person {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    color: inherit;
+    text-decoration: none;
+  }
+  a.person:hover {
+    border-color: var(--accent);
+  }
+  .person h3 {
+    margin: 0;
+  }
+  .person p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+  .person .eyebrow {
+    color: var(--accent);
+    font-size: 0.72rem;
+    margin-bottom: 0.2rem;
+  }
+  .avatar {
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 50%;
+    flex: none;
+    object-fit: cover;
+    object-position: top;
+  }
+  .initials {
+    display: grid;
+    place-items: center;
+    background: var(--navy);
+    color: #fff;
+    font-family: var(--serif);
+    font-size: 1.5rem;
+  }
+  .roster {
+    list-style: none;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    columns: 2 22rem;
+    column-gap: 3rem;
+  }
+  .roster li {
+    break-inside: avoid;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .roster span {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-left: 0.4rem;
+  }
+</style>

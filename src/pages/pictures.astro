@@ -1,0 +1,57 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { loadData } from '../lib/data.js';
+
+const { sections } = loadData('pictures');
+const images = import.meta.glob('../assets/pictures/*', { eager: true, import: 'default' });
+const image = (name) => images[`../assets/pictures/${name}`];
+---
+
+<Base title="Pictures" description="Pictures of CAT Lab members and activities over the years.">
+  <div class="page-head">
+    <h1>Pictures</h1>
+  </div>
+  {
+    sections.map((s) => (
+      <section>
+        <h2>{s.title}</h2>
+        <div class="gallery">
+          {s.photos.map((p) => (
+            <figure>
+              <a href={image(p.image).src}>
+                <Image src={image(p.image)} alt={p.caption} width={640} height={440} fit="cover" position="attention" />
+              </a>
+              {p.caption && <figcaption>{p.caption}</figcaption>}
+            </figure>
+          ))}
+        </div>
+      </section>
+    ))
+  }
+</Base>
+
+<style>
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: 1.75rem 1.25rem;
+  }
+  figure {
+    margin: 0;
+  }
+  img {
+    display: block;
+    width: 100%;
+    border-radius: 6px;
+  }
+  figcaption {
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: var(--muted);
+    margin-top: 0.5rem;
+  }
+  h2:first-of-type {
+    margin-top: 1rem;
+  }
+</style>

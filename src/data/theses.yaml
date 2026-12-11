@@ -1,0 +1,23 @@
+# Student dissertations and theses, shown on the Research page. Newest first.
+dissertations:
+  - { student: Connie Ku, year: "2026", title: "Explaining the Relationship Between Trust and Dependence: The Unexplored Interactive Effect of Workload and Individual Differences in Cognitive Abilities" }
+  - { student: Heather Watkins, year: "2025", title: "Gesture-Based Icon Messages: Examining the Effects of a Nonverbal Transparency Strategy for Supporting Situation Awareness in Human-Autonomy Communication" }
+  - { student: Claire Textor, year: "2023", title: "The Role of Attention Control in Automation Performance" }
+  - { student: Nicole Fink, year: "2013", title: "Picture Superiority Effect in Prospective Memory: Examining the Influence of Age and Attention Load" }
+  - { student: Jeremy Mendel, year: "2012", title: "Understanding the Relative Attentional Demands of the Dimensions of Interface Consistency" }
+  - { student: Margaux Price, year: "2012", title: "Preventing Misuse and Disuse of Automated Systems: Effects of System Confidence Display on Trust and Decision Performance" }
+theses:
+  - { student: Connie Ku, year: "2024", title: "The Effects of Individual Differences in Working Memory on Trust Recovery" }
+  - { student: Jada Lester, year: "2024", title: "The Effect of Workload on Trust Repair: Testing a New Model of Trust Repair" }
+  - { student: Heather Watkins, year: "2021", title: "User Perceptions and Stereotypic Responses to Gender and Age of Voice Assistants" }
+  - { student: Zach Guyton, year: "2021", title: "The Impact of Automation Etiquette on User Performance and Trust in Non-Personified Technology" }
+  - { student: Claire Textor, year: "2020", title: "The Effects of Increasing Degree of Unreliable Automation on Older Adults’ Performance" }
+  - { student: Jeremy Lopez, year: "2019", title: "Trust Strategies in Voiced-Agent Multiple-Component Home Automation" }
+  - { student: Daniel Quinn, year: "2018", title: "Exploring the Efficacy of Social Trust Repair in Human-Automation Interactions" }
+  - { student: William Leidheiser, year: "2016", title: "The Effects of Age and Working Memory Demands on Automation-Induced Complacency" }
+  - { student: Jessica Branyon, year: "2016", title: "Investigating Older Adults’ Trust, Causal Attributions, and Perception of Capabilities in Robots as a Function of Robot Appearance, Task, and Reliability" }
+  - { student: Natalee Baldwin, year: "2014", title: "The Effects of Reminder Distinctiveness and Anticipatory Interval on Prospective Memory" }
+  - { student: Brock Bass, year: "2013", title: "Faces as Ambient Displays: Assessing the Attention-Demanding Characteristics of Facial Expressions" }
+  - { student: Nicole Fink, year: "2010", title: "Prospective Memory in the Nursing Environment: Effects of Type of Prospective Task and Prospective Load" }
+  - { student: Margaux Price, year: "2010", title: "Complex Decision Support for Older Adults: Effects of Information Visualization on Decision Performance" }
+  - { student: Jeremy Mendel, year: "2010", title: "The Effect of Interface Consistency and Cognitive Load on User Performance in an Information Search Task" }

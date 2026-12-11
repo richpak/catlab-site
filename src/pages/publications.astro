@@ -1,0 +1,204 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { inlineMd, loadData } from '../lib/data.js';
+
+const { intro, books, publications } = loadData('publications');
+const covers = import.meta.glob('../assets/books/*', { eager: true, import: 'default' });
+const cover = (name) => covers[`../assets/books/${name}`];
+
+// Groups a list by year, newest first. "In press" comes before every year.
+const byYear = (type) => {
+  const groups = new Map();
+  for (const p of publications.filter((p) => p.type === type)) {
+    const key = String(p.year);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(p);
+  }
+  const rank = (y) => (/^\d+$/.test(y) ? +y : 9999);
+  return [...groups.entries()].sort((a, b) => rank(b[0]) - rank(a[0]));
+};
+const sections = [
+  { id: 'papers', title: 'Papers and book chapters', groups: byYear('paper') },
+  { id: 'proceedings', title: 'Conference proceedings, posters, and presentations', groups: byYear('proceeding') },
+];
+---
+
+<Base title="Publications" description="Books, papers, and conference proceedings from the CAT Lab.">
+  <div class="page-head">
+    <h1>Publications</h1>
+    <p set:html={inlineMd(intro)} />
+  </div>
+
+  <h2 id="books">Books</h2>
+  <div class="books">
+    {
+      books.map((b) => (
+        <a class="book" href={b.link}>
+          <Image src={cover(b.image)} alt="" height={220} />
+          <span>
+            <strong>{b.title}</strong>
+            <small>
+              {b.authors} · {b.publisher}
+            </small>
+          </span>
+        </a>
+      ))
+    }
+  </div>
+
+  <div class="filter">
+    <label for="q">Search publications</label>
+    <input id="q" type="search" placeholder="Title, author, journal, or year" autocomplete="off" />
+    <p id="count" aria-live="polite"></p>
+  </div>
+
+  {
+    sections.map((s) => (
+      <section data-section>
+        <h2 id={s.id}>{s.title}</h2>
+        {s.groups.map(([year, items]) => (
+          <div class="year" data-year>
+            <h3>{year}</h3>
+            <ul>
+              {items.map((p) => (
+                <li set:html={inlineMd(p.citation)} />
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
+    ))
+  }
+</Base>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>('#q')!;
+  const count = document.querySelector('#count')!;
+  const items = [...document.querySelectorAll<HTMLElement>('[data-year] li')];
+  input.addEventListener('input', () => {
+    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const li of items) {
+      const text = (li.textContent + ' ' + li.closest('[data-year]')!.querySelector('h3')!.textContent).toLowerCase();
+      const match = words.every((w) => text.includes(w));
+      li.hidden = !match;
+      if (match) shown++;
+    }
+    for (const group of document.querySelectorAll<HTMLElement>('[data-year], [data-section]')) {
+      group.hidden = !group.querySelector('li:not([hidden])');
+    }
+    count.textContent = words.length ? `${shown} of ${items.length} publications match.` : '';
+  });
+</script>
+
+<style>
+  .books {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1.25rem;
+  }
+  .book {
+    display: flex;
+    gap: 1rem;
+    align-items: start;
+    color: inherit;
+    text-decoration: none;
+  }
+  .book img {
+    width: 5.5rem;
+    height: auto;
+    flex: none;
+    border-radius: 3px;
+    box-shadow: 0 2px 8px rgba(31, 58, 95, 0.18);
+  }
+  .book strong {
+    display: block;
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--navy);
+  }
+  .book:hover strong {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+  .book small {
+    display: block;
+    color: var(--muted);
+    font-size: 0.88rem;
+    margin-top: 0.35rem;
+    line-height: 1.4;
+  }
+  .filter {
+    margin: 3.5rem 0 0;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--rule);
+  }
+  .filter label {
+    display: block;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+  .filter input {
+    width: min(100%, 30rem);
+    font: inherit;
+    padding: 0.55rem 0.8rem;
+    border: 1px solid #c9c0b1;
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--text);
+  }
+  .filter p {
+    margin: 0.5rem 0 0;
+    min-height: 1.5rem;
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+  section h2 {
+    margin-top: 1.5rem;
+  }
+  .year {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    gap: 0 1.5rem;
+    border-top: 1px solid var(--rule);
+    padding: 1rem 0 0.25rem;
+  }
+  .year[hidden],
+  section[hidden] {
+    display: none;
+  }
+  .year h3 {
+    margin: 0;
+    font-size: 1.15rem;
+    color: var(--accent);
+  }
+  .year ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .year li {
+    margin-bottom: 0.9rem;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+  .year li :global(strong) {
+    font-weight: 600;
+  }
+  @media (max-width: 40rem) {
+    .year {
+      grid-template-columns: 1fr;
+    }
+    .year h3 {
+      margin-bottom: 0.5rem;
+    }
+  }
+</style>

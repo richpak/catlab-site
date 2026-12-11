@@ -1,0 +1,55 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { allNews, formatDate } from '../../lib/data.js';
+
+export async function getStaticPaths() {
+  const posts = await allNews();
+  return posts.map((post, i) => ({
+    params: { id: post.id },
+    props: { post, newer: posts[i - 1], older: posts[i + 1] },
+  }));
+}
+
+const { post, newer, older } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Base title={post.data.title}>
+  <article class="prose">
+    <p class="eyebrow">
+      <a href="/news/">News</a> · <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
+    </p>
+    <h1>
+      {post.data.title}
+    </h1>
+    {post.data.kind === 'publication' && <p><span class="tag">Published</span></p>}
+    {post.data.image && <img src={post.data.image} alt="" />}
+    <Content />
+  </article>
+  <nav class="pager prose" aria-label="More news">
+    {older ? <a href={`/news/${older.id}/`}>← {older.data.title}</a> : <span />}
+    {newer ? <a class="next" href={`/news/${newer.id}/`}>{newer.data.title} →</a> : <span />}
+  </nav>
+</Base>
+
+<style>
+  h1 {
+    font-size: clamp(1.75rem, 3.5vw, 2.35rem);
+  }
+  .eyebrow a {
+    color: inherit;
+  }
+  .pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 3.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.95rem;
+  }
+  .pager .next {
+    text-align: right;
+  }
+</style>

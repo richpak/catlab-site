@@ -1,6 +1,5 @@
 ---
-title: A New Look at the Relationship Between Individual Differences in
-  Cognitive Abilities and Automation-Assisted Performance
+title: "What does automation automate? A new look at the relationship between automation and individual differences in cognitive abilities"
 date: 2026-09-23
 kind: publication
 ---

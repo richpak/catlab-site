@@ -115,9 +115,9 @@ h3 {
 }
 
 /* Header: stays at the top while scrolling, over a frosted background.
-   On phones the menu wraps, so there it scrolls away with the page. */
+   On phones it shrinks to two short rows, with the menu on one line. */
 .site-header {
-  position: relative;
+  position: sticky;
   top: 0;
   z-index: 20;
   background: rgba(255, 255, 255, 0.85);
@@ -125,12 +125,6 @@ h3 {
   backdrop-filter: saturate(180%) blur(14px);
   border-bottom: 1px solid transparent;
   transition: border-color 0.2s;
-}
-
-@media (min-width: 48rem) {
-  .site-header {
-    position: sticky;
-  }
 }
 
 .site-header.scrolled {
@@ -175,6 +169,32 @@ h3 {
 .site-nav a[aria-current='page'] {
   color: var(--ink);
   font-weight: 700;
+}
+
+@media (max-width: 48rem) {
+  .site-header .wrap {
+    gap: 0.35rem 1rem;
+    padding-top: 0.7rem;
+    padding-bottom: 0.6rem;
+  }
+  .brand {
+    font-size: 1.2rem;
+  }
+  .site-nav {
+    width: 100%;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 0.6rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .site-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .site-nav a {
+    white-space: nowrap;
+    font-size: 0.85rem;
+  }
 }
 
 /* Main */

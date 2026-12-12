@@ -45,3 +45,9 @@ export const slug = (text) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
+
+// People who have their own page (src/content/people/<slug of the name>.md), by that slug.
+export async function personPages() {
+  const pages = await getCollection('people');
+  return new Map(pages.map((p) => [p.id, p]));
+}

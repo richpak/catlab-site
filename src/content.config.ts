@@ -12,4 +12,20 @@ const news = defineCollection({
   }),
 });
 
-export const collections = { news };
+// A person's own page at /people/<file name>/. The Lab Site app edits these.
+// positions and links are lists of Markdown lines; the text below the --- is the bio.
+const people = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/people' }),
+  schema: z.object({
+    name: z.string(),
+    degree: z.string().optional(),
+    role: z.string().optional(),
+    email: z.string().optional(),
+    photo: z.string().optional(),
+    description: z.string().optional(),
+    positions: z.array(z.string()).default([]),
+    links: z.array(z.string()).default([]),
+  }),
+});
+
+export const collections = { news, people };

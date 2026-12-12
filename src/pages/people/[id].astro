@@ -1,0 +1,110 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { inlineMd } from '../../lib/data.js';
+
+// One page per file in src/content/people.
+export async function getStaticPaths() {
+  const pages = await getCollection('people');
+  return pages.map((page) => ({ params: { id: page.id }, props: { page } }));
+}
+
+const { page } = Astro.props;
+const p = page.data;
+const { Content } = await render(page);
+const fullName = p.degree ? `${p.name}, ${p.degree}` : p.name;
+---
+
+<Base title={p.name} description={p.description ?? `${fullName}, CAT Lab at Clemson University.`}>
+  <div class:list={['bio', { plain: !p.photo && !p.email }]}>
+    <div class="prose">
+      {p.role && <p class="eyebrow">{p.role}</p>}
+      <h1>{fullName}</h1>
+      {
+        p.positions.length > 0 && (
+          <ul class="roles">
+            {p.positions.map((line) => <li set:html={inlineMd(line)} />)}
+          </ul>
+        )
+      }
+      <Content />
+      {
+        p.links.length > 0 && (
+          <p class="links">
+            {p.links.map((line) => <Fragment set:html={inlineMd(line)} />)}
+          </p>
+        )
+      }
+    </div>
+    {
+      (p.photo || p.email) && (
+        <aside>
+          {p.photo && <img src={p.photo} alt={p.name} width="262" />}
+          {p.email && (
+            <div class="card">
+              <h3>Contact</h3>
+              <p>
+                <a href={`mailto:${p.email}`}>{p.email}</a>
+              </p>
+            </div>
+          )}
+        </aside>
+      )
+    }
+  </div>
+</Base>
+
+<style>
+  .bio {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    gap: 3.5rem;
+    align-items: start;
+  }
+  .bio.plain {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .roles {
+    list-style: none;
+    padding: 0;
+    color: var(--muted);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.5rem;
+    font-weight: 600;
+  }
+  h1 {
+    font-size: clamp(2.4rem, 5vw, 3.5rem);
+  }
+  aside img {
+    display: block;
+    width: 100%;
+    max-width: 262px;
+    height: auto;
+    border-radius: var(--radius);
+    margin-bottom: 1.25rem;
+  }
+  aside h3 {
+    margin-top: 0;
+  }
+  aside p {
+    margin: 0;
+  }
+  @media (max-width: 52rem) {
+    .bio {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    aside {
+      order: -1;
+      display: flex;
+      gap: 1.25rem;
+      align-items: start;
+    }
+    aside img {
+      width: 7rem;
+    }
+  }
+</style>

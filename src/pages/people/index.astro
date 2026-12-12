@@ -1,10 +1,10 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import photo from '../../assets/richard-pak.png';
-import { loadData } from '../../lib/data.js';
+import { loadData, personPages, slug } from '../../lib/data.js';
 
 const people = loadData('people');
+const pages = await personPages();
+const director = pages.get(slug(people.director.name));
 const initials = (name) =>
   name
     .split(/\s+/)
@@ -20,8 +20,14 @@ const line = (p) => [p.degree, p.note, p.now && `now at ${p.now}`].filter(Boolea
   </div>
 
   <div class="grid current">
-    <a class="card person director" href="/people/richard-pak/">
-      <Image src={photo} alt="Richard Pak" width={96} height={96} class="avatar" fit="cover" position="top" />
+    <a class="card person director" href={director ? `/people/${director.id}/` : undefined}>
+      {
+        director?.data.photo ? (
+          <img src={director.data.photo} alt={people.director.name} width="96" height="96" class="avatar" />
+        ) : (
+          <span class="avatar initials" aria-hidden="true">{initials(people.director.name)}</span>
+        )
+      }
       <div>
         <p class="eyebrow">{people.director.role}</p>
         <h3>{people.director.name}, {people.director.degree}</h3>
@@ -29,15 +35,23 @@ const line = (p) => [p.degree, p.note, p.now && `now at ${p.now}`].filter(Boolea
       </div>
     </a>
     {
-      people.current.map((p) => (
-        <div class="card person">
-          <span class="avatar initials" aria-hidden="true">{initials(p.name)}</span>
-          <div>
-            <p class="eyebrow">{p.role}</p>
-            <h3>{p.name}</h3>
-          </div>
-        </div>
-      ))
+      people.current.map((p) => {
+        const page = pages.get(slug(p.name));
+        const Tag = page ? 'a' : 'div';
+        return (
+          <Tag class="card person" href={page ? `/people/${page.id}/` : undefined}>
+            {page?.data.photo ? (
+              <img src={page.data.photo} alt={p.name} width="96" height="96" class="avatar" />
+            ) : (
+              <span class="avatar initials" aria-hidden="true">{initials(p.name)}</span>
+            )}
+            <div>
+              <p class="eyebrow">{p.role}</p>
+              <h3>{p.name}</h3>
+            </div>
+          </Tag>
+        );
+      })
     }
   </div>
 

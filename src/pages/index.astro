@@ -3,10 +3,11 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import NewsList from '../components/NewsList.astro';
 import labPhoto from '../assets/lab-2022.jpeg';
-import { allNews, loadData, slug } from '../lib/data.js';
+import { allNews, loadData, personPages, slug } from '../lib/data.js';
 
 const news = (await allNews()).slice(0, 5);
 const people = loadData('people');
+const pages = await personPages();
 const { themes } = loadData('research');
 ---
 
@@ -58,17 +59,17 @@ const { themes } = loadData('research');
     <a class="more" href="/people/">Everyone, past and present →</a>
   </div>
   <div class="grid grid-3">
-    <a class="person" href="/people/richard-pak/">
-      <strong>{people.director.name}</strong>
-      <span>{people.director.role}</span>
-    </a>
     {
-      people.current.map((p) => (
-        <div class="person">
-          <strong>{p.name}</strong>
-          <span>{p.role}</span>
-        </div>
-      ))
+      [people.director, ...people.current].map((p) => {
+        const page = pages.get(slug(p.name));
+        const Tag = page ? 'a' : 'div';
+        return (
+          <Tag class="person" href={page ? `/people/${page.id}/` : undefined}>
+            <strong>{p.name}</strong>
+            <span>{p.role}</span>
+          </Tag>
+        );
+      })
     }
   </div>
 </Base>

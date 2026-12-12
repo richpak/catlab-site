@@ -1,11 +1,14 @@
 :root {
-  --ink: #101418;
-  --muted: #5b6470;
-  --line: #e3e6ea;
-  --soft: #f3f5f7;
-  --accent: #2447d6;
+  /* Clemson purple for links and rules, Clemson orange for highlights, on a near-white page. */
+  --paper: #fbfaf7;
+  --ink: #17131f;
+  --muted: #635d70;
+  --line: #e4e0ea;
+  --soft: #f1eef5;
+  --accent: #522d80;
+  --hot: #f56600;
   --sans: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --radius: 1.25rem;
+  --radius: 2px;
   --wide: 72rem;
   --prose: 44rem;
 }
@@ -23,7 +26,7 @@ html {
 
 body {
   margin: 0;
-  background: #fff;
+  background: var(--paper);
   color: var(--ink);
   font-family: var(--sans);
   font-size: 1.0625rem;
@@ -47,7 +50,7 @@ a:hover {
 }
 
 ::selection {
-  background: #d6defa;
+  background: #e3d6f5;
   color: var(--ink);
 }
 
@@ -120,7 +123,7 @@ h3 {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(251, 250, 247, 0.88);
   -webkit-backdrop-filter: saturate(180%) blur(14px);
   backdrop-filter: saturate(180%) blur(14px);
   border-bottom: 1px solid transparent;
@@ -226,7 +229,7 @@ main {
 }
 
 .prose img {
-  border-radius: 0.75rem;
+  border-radius: var(--radius);
   display: block;
   margin: 1.5rem 0 0.4rem;
 }
@@ -259,15 +262,15 @@ main {
 }
 
 /* Shared pieces */
+/* A "card" is open space under a rule, not a box. */
 .card {
-  background: var(--soft);
-  border-radius: var(--radius);
-  padding: 1.5rem 1.75rem;
+  border-top: 2px solid var(--accent);
+  padding: 1.4rem 0 0;
 }
 
 .grid {
   display: grid;
-  gap: 1.25rem;
+  gap: 2.5rem;
 }
 
 .grid-3 {
@@ -303,24 +306,24 @@ main {
 .btn {
   display: inline-block;
   padding: 0.8rem 1.4rem;
-  border-radius: 999px;
-  background: var(--ink);
+  border-radius: 3px;
+  background: var(--accent);
   color: #fff;
   font-weight: 600;
   font-size: 0.98rem;
   text-decoration: none;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--accent);
 }
 
 .btn:hover {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--ink);
+  border-color: var(--ink);
   color: #fff;
 }
 
 .btn.ghost {
   background: transparent;
-  color: var(--ink);
+  color: var(--accent);
 }
 
 .btn.ghost:hover {
@@ -360,7 +363,7 @@ table.plain td:nth-child(2) {
 /* Footer */
 .site-footer {
   margin-top: 7rem;
-  background: var(--ink);
+  background: #2e1a47;
   color: #c9ced6;
   padding: 4rem 0;
   font-size: 0.97rem;

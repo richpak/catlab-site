@@ -173,6 +173,15 @@ const { themes } = loadData('research');
   a.person:hover {
     border-color: var(--hot);
   }
+  /* Phones have no hover, so drop the hidden arrow's space and close up the stacked themes. */
+  @media (max-width: 44rem) {
+    .themes {
+      gap: 1.75rem;
+    }
+    .go {
+      display: none;
+    }
+  }
   .person strong {
     display: block;
     font-size: 1.3rem;

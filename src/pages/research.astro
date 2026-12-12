@@ -3,6 +3,14 @@ import Base from '../layouts/Base.astro';
 import { allNews, loadData, slug } from '../lib/data.js';
 
 const { themes } = loadData('research');
+// The small drawing for each theme: research.yaml's "figure" names a file in src/figures.
+const figures = import.meta.glob('../figures/*.svg', { query: '?raw', import: 'default', eager: true });
+const figure = (name) => {
+  if (!name) return null;
+  const svg = figures[`../figures/${name}.svg`];
+  if (!svg) throw new Error(`research.yaml: no drawing src/figures/${name}.svg`);
+  return svg;
+};
 const { dissertations, theses } = loadData('theses');
 const news = await allNews();
 // Finds the news post whose file name starts with the given text.
@@ -29,6 +37,7 @@ const postLink = (start) => {
           <div>
             <span class="num">0{i + 1}</span>
             <h2>{t.title}</h2>
+            {figure(t.figure) && <div class="figure" set:html={figure(t.figure)} />}
           </div>
           <div>
             {t.text.map((p) => (
@@ -118,6 +127,12 @@ const postLink = (start) => {
   .theme p {
     margin: 0 0 1rem;
   }
+  .figure :global(svg) {
+    display: block;
+    width: min(15rem, 100%);
+    height: auto;
+    margin-top: 1.75rem;
+  }
   .papers {
     margin-top: 1.75rem;
     padding: 1.1rem 1.25rem 1.2rem;
@@ -186,6 +201,11 @@ const postLink = (start) => {
     .theme {
       grid-template-columns: 1fr;
       padding: 2rem 0;
+    }
+    /* Stacked under the title here, so keep the drawing small. */
+    .figure :global(svg) {
+      width: 10rem;
+      margin-top: 1rem;
     }
     table td:first-child {
       white-space: normal;

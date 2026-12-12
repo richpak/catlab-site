@@ -13,5 +13,6 @@ Rich also edits the site with the Lab Site app (`../LabSite`, Mac and iPhone Duo
   - `src/content/news/*.md`, with frontmatter `title`, `date`, `kind`, optional `image`
   - `src/content/people/*.md`, one per person with their own page (file name is the slug of the name), with frontmatter `name`, `degree`, `role`, `email`, `photo`, `description`, and the lists `positions` and `links`
   - photos it uploads go in `public/files/YYYY/MM/` (news) and `public/files/people/` (personal pages)
+- Each research theme can name a drawing with `figure:` (a file in `src/figures/`). The app keeps that key but can't change it or add drawings.
 - The app keeps comments at the top of a YAML file, blank lines between top-level keys, and `{ … }` one-line items, but it drops comments anywhere else. Put notes in the top comment.
 - When adding a new key or file the app should edit, update the app too (`LabSiteCore`, and the view for that page).

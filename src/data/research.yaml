@@ -1,8 +1,10 @@
 # Research themes, shown on the Research page and (title + short) on the home page.
 # Each paper shows its title and a short citation, and links to its news post:
 # "post" is the start of that post's file name in src/content/news/.
+# "figure" names a small drawing in src/figures/ (without .svg), shown under the theme title. Leave it out for none.
 themes:
   - title: Who works well with automation
+    figure: abilities
     short: Which cognitive abilities, such as attention control, explain why some people perform better with and place better-calibrated trust in automation.
     text:
       - People differ in how well they work with automated systems. We study which cognitive abilities explain those differences. Attention control is a main focus. Attention control is the ability to keep attention on what matters and to resist distraction. We also measure working memory and fluid intelligence.
@@ -19,6 +21,7 @@ themes:
         post: "2023-02-28"
 
   - title: Relying on generative AI
+    figure: genai
     short: When people turn to AI for help, how they adjust their reliance on answers they cannot check, and how an AI's tone affects whether they catch its mistakes.
     text:
       - Generative AI gives complete answers to untrained users on almost any topic. Most of what is known about automation comes from trained operators who work in narrow domains. It is an open question how much of that knowledge applies to generative AI.
@@ -38,6 +41,7 @@ themes:
         post: "2024-11-29-polite"
 
   - title: Trust, etiquette, and repair
+    figure: trust
     short: How a system's manner, and what it does after an error, shape people's trust, reliance, and confidence.
     text:
       - Trust shapes whether people use automation well. We study how a system's etiquette, meaning the manner in which it communicates, affects performance, reliance, and confidence.
@@ -54,6 +58,7 @@ themes:
         post: "2018-03-26"
 
   - title: Measuring abilities
+    figure: measures
     short: Short, reliable tests of attention control, and how well they predict performance in real-world settings such as military training.
     text:
       - Research on individual differences depends on good measures. With Randall Engle's lab at Georgia Tech, we develop and test short measures of attention control. The three "Squared" tasks each take about three minutes, and they are reliable and practical to use outside the laboratory.

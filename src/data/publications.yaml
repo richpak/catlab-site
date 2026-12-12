@@ -28,8 +28,8 @@ books:
     image: cover-240x400.jpg
 publications:
   - type: paper
-    year: Accepted
-    citation: 'Burgoyne, A. P., Pak, R., Draheim, C., Sibley, C., Coyne, J. T., Melick, S. R., & Engle, R. W. (accepted). **Effects of individual differences in practice on the reliability and validity of three-minute "squared" cognitive tests.** *Journal of Experimental Psychology: General*.'
+    year: 2026
+    citation: 'Burgoyne, A. P., Pak, R., Draheim, C., Sibley, C., Coyne, J. T., Melick, S. R., & Engle, R. W. (2026). **Effects of individual differences in practice on the reliability and validity of 3-min "Squared" cognitive tests.** *Journal of Experimental Psychology: General*, *155*(12), 2990–3015. [https://doi.org/10.1037/xge0002021](https://doi.org/10.1037/xge0002021)'
   - type: paper
     year: 2026
     citation: Pak, R., Rovira, E., McLaughlin, A. C., & Engle, R. W. (2026). **Calibrating reliance on generative AI without feedback.** *Technology, Mind, and Behavior*. [https://doi.org/10.1037/tmb0000249](https://doi.org/10.1037/tmb0000249)

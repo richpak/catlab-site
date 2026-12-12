@@ -28,6 +28,9 @@ books:
     image: cover-240x400.jpg
 publications:
   - type: paper
+    year: 2027
+    citation: "Ku, C., McLaughlin, A. C., Pak, R., & Engle, R. W. (2027). **Cognitive abilities and trust calibration: Understanding individual differences in automation trust dynamics.** *Applied Ergonomics, 140*, 104912. [https://doi.org/10.1016/j.apergo.2026.104912](https://doi.org/10.1016/j.apergo.2026.104912)"
+  - type: paper
     year: 2026
     citation: 'Burgoyne, A. P., Pak, R., Draheim, C., Sibley, C., Coyne, J. T., Melick, S. R., & Engle, R. W. (2026). **Effects of individual differences in practice on the reliability and validity of 3-min "Squared" cognitive tests.** *Journal of Experimental Psychology: General*, *155*(12), 2990–3015. [https://doi.org/10.1037/xge0002021](https://doi.org/10.1037/xge0002021)'
   - type: paper
@@ -42,9 +45,6 @@ publications:
   - type: paper
     year: 2026
     citation: "Pak, R., Rovira, E., & McLaughlin, A. (2026). **GenAI as complete cognitive automation for untrained users at population scale: implications for human factors and ergonomics.** *Ergonomics*, 1–14. [https://doi.org/10.1080/00140139.2026.2686284](https://doi.org/10.1080/00140139.2026.2686284)"
-  - type: paper
-    year: 2026
-    citation: "Ku, C., McLaughlin, A. C., Pak, R., & Engle, R. W. (2026). **Cognitive abilities and trust calibration: Understanding individual differences in automation trust dynamics.** *Applied Ergonomics, 140*, 104912. [https://doi.org/10.1016/j.apergo.2026.104912](https://doi.org/10.1016/j.apergo.2026.104912)"
   - type: paper
     year: 2025
     citation: Draheim, C., Herdener, N., Rovira, E., Melick, S. R., Pak, R., Coyne, J. T., & Sibley, C. (2025). **Investigating transfer of input device practice on psychomotor performance in an aviation selection test.** *Human Factors, 68*(1), 28–41. [https://doi.org/10.1177/00187208251355828](https://doi.org/10.1177/00187208251355828)

@@ -61,7 +61,7 @@ themes:
     figure: measures
     short: Short, reliable tests of attention control, and how well they predict performance in real-world settings such as military training.
     text:
-      - Research on individual differences depends on good measures. With Randall Engle's lab at Georgia Tech, we develop and test short measures of attention control. The three "Squared" tasks each take about three minutes, and they are reliable and practical to use outside the laboratory.
+      - Research on individual differences depends on good measures. With Randall Engle's lab at Georgia Tech, we develop and test short measures of attention control. The three "Squared" tasks each take about three minutes, and they are reliable and practical to use outside the laboratory. All of the tasks are free to download from the [Engle lab's attention control tasks page](https://englelab.gatech.edu/attentioncontroltasks).
       - We also test how well these measures predict real-world outcomes. One example is training success for Navy air traffic controllers and flight officers.
     papers:
       - title: "Nature and measurement of attention control"

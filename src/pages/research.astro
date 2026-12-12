@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { allNews, loadData, slug } from '../lib/data.js';
+import { allNews, loadData, slug, inlineMd } from '../lib/data.js';
 
 const { themes } = loadData('research');
 // The small drawing for each theme: research.yaml's "figure" names a file in src/figures.
@@ -41,7 +41,7 @@ const postLink = (start) => {
           </div>
           <div>
             {t.text.map((p) => (
-              <p>{p}</p>
+              <p set:html={inlineMd(p)} />
             ))}
             <div class="papers">
               <h3>Selected papers</h3>

@@ -4,11 +4,13 @@
   --ink: #17131f;
   --muted: #635d70;
   --line: #e4e0ea;
-  --soft: #f1eef5;
+  --soft: #efeaf6;
+  --deep: #3b2160;
   --accent: #522d80;
   --hot: #f56600;
   --sans: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --radius: 2px;
+  --card-radius: 6px;
   --wide: 72rem;
   --prose: 44rem;
 }
@@ -262,15 +264,16 @@ main {
 }
 
 /* Shared pieces */
-/* A "card" is open space under a rule, not a box. */
+/* A card is a pale purple block. The home page's research themes are deep purple instead. */
 .card {
-  border-top: 2px solid var(--accent);
-  padding: 1.4rem 0 0;
+  background: var(--soft);
+  border-radius: var(--card-radius);
+  padding: 1.5rem 1.6rem 1.6rem;
 }
 
 .grid {
   display: grid;
-  gap: 2.5rem;
+  gap: 1.25rem;
 }
 
 .grid-3 {

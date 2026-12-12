@@ -1,5 +1,5 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { inlineMd } from '../../lib/data.js';
 
@@ -11,7 +11,11 @@ export async function getStaticPaths() {
 
 const { page } = Astro.props;
 const p = page.data;
-const { Content } = await render(page);
+// The links row goes after the opening paragraphs, above the first heading (or at the end when there is none).
+const html = page.rendered?.html ?? '';
+const cut = html.indexOf('<h2');
+const intro = cut === -1 ? html : html.slice(0, cut);
+const rest = cut === -1 ? '' : html.slice(cut);
 const fullName = p.degree ? `${p.name}, ${p.degree}` : p.name;
 ---
 
@@ -27,7 +31,7 @@ const fullName = p.degree ? `${p.name}, ${p.degree}` : p.name;
           </ul>
         )
       }
-      <Content />
+      <Fragment set:html={intro} />
       {
         p.links.length > 0 && (
           <p class="links">
@@ -35,6 +39,7 @@ const fullName = p.degree ? `${p.name}, ${p.degree}` : p.name;
           </p>
         )
       }
+      <Fragment set:html={rest} />
     </div>
     {
       (p.photo || p.email) && (

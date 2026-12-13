@@ -96,6 +96,8 @@ const shareImage = new URL(image ?? '/og.png', Astro.site);
             </div>
             <p class="fine">
               © {new Date().getFullYear()} Cognition and Automated Technology Lab. <a href="/rss.xml">News feed</a>
+              <br />
+              This site counts visits without cookies and doesn't identify visitors.
             </p>
           </div>
         </footer>
@@ -107,6 +109,19 @@ const shareImage = new URL(image ?? '/og.png', Astro.site);
       const update = () => header?.classList.toggle('scrolled', window.scrollY > 8);
       addEventListener('scroll', update, { passive: true });
       update();
+
+      // Counts clicks on links that leave the site (DOI buttons, downloads, CVs) as GoatCounter events.
+      addEventListener('click', (e) => {
+        const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
+        if (!a || !/^https?:$/.test(a.protocol) || a.host === location.host) return;
+        (window as any).goatcounter?.count?.({
+          path: 'click: ' + a.host.replace(/^www\./, '') + a.pathname,
+          title: (a.textContent ?? '').trim().slice(0, 80),
+          event: true,
+        });
+      });
     </script>
+    <!-- Visit counts, without cookies: https://www.goatcounter.com. Not counted on localhost. -->
+    <script is:inline data-goatcounter="https://catlab.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   </body>
 </html>

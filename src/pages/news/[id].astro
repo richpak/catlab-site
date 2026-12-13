@@ -13,6 +13,10 @@ export async function getStaticPaths() {
 
 const { post, newer, older } = Astro.props;
 const { Content } = await render(post);
+// A paragraph that starts with a bold "In plain language:" is shown as a tinted box (styled in global.css).
+const marker = /<p>(\s*<strong>In plain language:?<\/strong>)/i;
+const html = post.rendered?.html;
+const boxed = html && marker.test(html) && !html.includes('__ASTRO_IMAGE_') ? html.replace(marker, '<p class="plain">$1') : null;
 ---
 
 <Base title={post.data.title} image={post.data.image}>
@@ -24,7 +28,7 @@ const { Content } = await render(post);
       {post.data.title}
     </h1>
     {post.data.image && <img src={post.data.image} alt="" />}
-    <Content />
+    {boxed ? <Fragment set:html={boxed} /> : <Content />}
   </article>
   <nav class="pager prose" aria-label="More news">
     {

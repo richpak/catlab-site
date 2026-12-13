@@ -5,6 +5,8 @@ date: 2023-08-16
 kind: publication
 ---
 
+**In plain language:** Studies of what a machine should do to win back trust after a mistake have found mixed results. We propose a model, adapted from social psychology, that explains why. The same repair strategy can work differently depending on the person, the situation and how the study was run.
+
 Our recent paper has been accepted for publication.
 
 > [Pak, R., & Rovira, E. (2023). A Theoretical Model to Explain Mixed Effects of Trust Repair Strategies in Human-Machine Interaction. *Theoretical Issues in Ergonomics Science. https://doi.org/10.1080/1463922X.2023.2250424*](https://www.tandfonline.com/doi/full/10.1080/1463922X.2023.2250424)

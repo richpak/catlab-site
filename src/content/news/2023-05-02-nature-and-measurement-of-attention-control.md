@@ -4,6 +4,8 @@ date: 2023-05-02
 kind: publication
 ---
 
+**In plain language:** The ability to control attention is linked to outcomes from school and job performance to health, but it has been hard to measure reliably. This paper introduces three tests that each take under three minutes. Studies with more than 600 people show the tests are reliable and strongly related to multitasking ability. The tests are free to use.
+
 Our latest paper is published in the Journal of Experimental Psychology: General:
 
 Burgoyne, A. P., Tsukahara, J. S., Mashburn, C. A., Pak, R., & Engle, R. W. (2023). Nature and measurement of attention control. *Journal of Experimental Psychology: General.* Advance online publication. [https://doi.org/10.1037/xge0001408](https://psycnet.apa.org/doi/10.1037/xge0001408)

@@ -5,6 +5,8 @@ date: 2024-11-29
 kind: publication
 ---
 
+**In plain language:** Military selection tests do not predict training success perfectly. Adding short tests of attention control improved the prediction of training performance for student air traffic controllers and naval flight officers, though not for student naval aviators. The samples were small, so the results are preliminary.
+
 Burgoyne, A. P., Mashburn, C. A., Tsukahara, J. S., Pak, R**.**, Coyne, J. T., Foroughi, C., Sibley, C., Drollinger, S. M., & Engle, R. W. (in press). Attention control measures improve the prediction of performance in navy trainees. *International Journal of Selection and Assessment*. [https://doi.org/10.1111/ijsa.12510](https://doi.org/10.1111/ijsa.12510)
 
 ## Abstract

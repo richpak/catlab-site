@@ -4,6 +4,8 @@ date: 2023-02-28
 kind: publication
 ---
 
+**In plain language:** Human factors studies often use working memory tests to explain why some people do better at complex tasks. We argue that attention control, the ability to stay focused on a goal, is the more useful thing to measure. We also describe tests of it that take three minutes each.
+
 Our latest paper is now published in Human Factors:
 
 [Pak, R., McLaughlin, A. C., & Engle, R. (2023). The Relevance of Attention Control, Not Working Memory, in Human Factors. *Human Factors*, 187208231159727. https://doi.org/10.1177/00187208231159727](https://englelab.gatech.edu/articles/2023/Attention%20control%20in%20HF.pdf)

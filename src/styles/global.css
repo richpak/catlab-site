@@ -255,6 +255,21 @@ main {
   color: var(--muted);
 }
 
+/* The plain-language summary at the top of a paper's post. */
+.prose p.plain {
+  margin: 1.5rem 0 2rem;
+  padding: 1.1rem 1.25rem 1.2rem;
+  background: var(--soft);
+  border-radius: var(--card-radius);
+}
+
+.prose p.plain > strong:first-child {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.85rem;
+  color: var(--accent);
+}
+
 .prose iframe {
   max-width: 100%;
 }

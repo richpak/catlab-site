@@ -4,6 +4,8 @@ date: 2024-11-29
 kind: publication
 ---
 
+**In plain language:** AI chatbots sometimes give wrong answers that sound convincing. People who took a hard quiz with help from a polite chatbot were modestly better at telling its wrong answers from its right ones than people who used a neutral-toned chatbot.
+
 Pak, R., Rovira, E., & McLaughlin, A. C. (in press). Polite AI mitigates user susceptibility to AI hallucinations. *Ergonomics*. [https://doi.org/10.1080/00140139.2024.2434604](https://doi.org/10.1080/00140139.2024.2434604)
 
 ## Abstract

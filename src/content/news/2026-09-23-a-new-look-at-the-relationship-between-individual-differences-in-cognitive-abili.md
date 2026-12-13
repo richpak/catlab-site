@@ -4,6 +4,8 @@ date: 2026-09-23
 kind: publication
 ---
 
+**In plain language:** Automation is meant to take over some of the mental work in a task. We tested which mental abilities it actually relieves. Reliable decision automation reduced the need for working memory, but attention control mattered for performance whether people worked by hand or with automation.
+
 Link: [https://journals.sagepub.com/doi/full/10.1177/00187208261485051](https://journals.sagepub.com/doi/full/10.1177/00187208261485051)
 
 ## Abstract

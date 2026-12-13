@@ -4,6 +4,8 @@ date: 2026-12-10
 kind: publication
 ---
 
+**In plain language:** People often ask AI questions they cannot check, and they rarely find out which answers were wrong. In an experiment with 276 people, seeing an AI advisor make more errors did not make them rely on it less when the topic changed. Telling people whether each answer was right lowered the trust they reported, but not how much they relied on the AI.
+
 Pak, R., Rovira, E., McLaughlin, A. C., & Engle, R. W. (2026). Calibrating reliance on generative AI without feedback. *Technology, Mind, and Behavior*. https://doi.org/10.1037/tmb0000249
 
 Brief summary here: [https://www.growkudos.com/publications/10.1037%25252Ftmb0000249/reader](https://www.growkudos.com/publications/10.1037%25252Ftmb0000249/reader)

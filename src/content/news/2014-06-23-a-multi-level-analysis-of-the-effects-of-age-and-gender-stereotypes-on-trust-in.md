@@ -5,6 +5,8 @@ date: 2014-06-23
 kind: publication
 ---
 
+**In plain language:** Technology that looks like a person can pick up the stereotypes people hold about age and gender. Younger and older adults rated their trust in health technology that appeared as a younger or older man or woman. Trust depended on the technology's apparent age and gender, on its track record, and on the age and gender of the person rating it.
+
 Our recent paper on anthropomorphic technology and stereotypes has just been published.
 
 Pak, R., McLaughlin. A. C., &amp; Bass, B. (In press). [A Multi-level Analysis of the Effects of Age and Gender Stereotypes on Trust in Anthropomorphic Technology by Younger and Older Adults](href="http://www.tandfonline.com/doi/pdf/10.1080/00140139.2014.928750#.U6hfGxZrxsR). *Ergonomics*

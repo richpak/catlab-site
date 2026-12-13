@@ -5,6 +5,8 @@ date: 2020-03-04
 kind: publication
 ---
 
+**In plain language:** People may apply stereotypes about age to robots that look young or old. Younger and older adults judged a robot that looked young or old and that either succeeded or failed at a task. Aging stereotypes affected older adults' trust more, and they shaped how capable both age groups thought the robot was.
+
 [Pak, R., Crumley-Branyon, J. J., de Visser, E. J., & Rovira, E. (2020). Factors that affect younger and older adults’ causal attributions of robot behavior. *Ergonomics*, (just-accepted), 1-49.](https://doi.org/10.1080/00140139.2020.1734242)
 
 ## Abstract

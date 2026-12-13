@@ -4,6 +4,8 @@ date: 2019-06-10
 kind: publication
 ---
 
+**In plain language:** We studied how people keep watch over several automated displays that differ in reliability. People failed to catch the automation's misses about 2.5 times as often as its false alarms, and they did worse under high workload. They spread their attention about equally across the displays, which suggests people treat a set of automated systems as a whole.
+
 Foroughi, C. K., Sibley, C., Brown, N. L., Rovira, E., Pak, R., & Coyne, J. T. (2019). Detecting Automation Failures in a Simulated Supervisory Control Environment. *Ergonomics*, 1–22. https://doi.org/10.1080/00140139.2019.1629639
 
 Link: [https://www.tandfonline.com/doi/full/10.1080/00140139.2019.1629639](https://www.tandfonline.com/doi/full/10.1080/00140139.2019.1629639)

@@ -5,6 +5,8 @@ date: 2022-08-01
 kind: publication
 ---
 
+**In plain language:** Teams of two people worked with an AI teammate that acted ethically or unethically and then either apologized or denied it. Unethical actions lowered trust in the AI teammate and in the team as a whole. Neither an apology nor a denial restored that trust.
+
 [Schelble, B. G., Lopez, J., Textor, C., Zhang, R., McNeese, N. J., Pak, R., & Freeman, G. (2024). Towards ethical AI: Empirically investigating dimensions of AI ethics, trust repair, and performance in human-AI teaming. *Human Factors*, *66*(4), 1037-1055.](https://journals.sagepub.com/doi/full/10.1177/00187208221116952)
 
 > Abstract:

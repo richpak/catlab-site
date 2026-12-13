@@ -5,6 +5,8 @@ date: 2012-07-17
 kind: publication
 ---
 
+**In plain language:** We tested whether giving a decision aid person-like qualities changes how people use it. Younger and older adults answered questions about diabetes with no aid, a plain aid or a person-like aid. The person-like aid mainly affected younger adults' trust, and it changed how much both age groups depended on the aid.
+
 Our latest research on automation and aging has just been [published](http://www.tandfonline.com/doi/full/10.1080/00140139.2012.691554) and is available for [download](https://www.clemson.edu/catlab/wp-content/uploads/2012/07/pak-fink-price-bass-sturre-2012-decision-suppport-anthropormophic.pdf).
 
 Pak, R., Fink, N., Price, M., Bass, B., & Sturre, L. (2012). *Decision support aids with anthropomorphic characteristics influence trust and performance in younger and older adults.* Ergonomics.

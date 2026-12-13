@@ -5,6 +5,8 @@ date: 2023-08-16
 kind: publication
 ---
 
+**In plain language:** We interviewed 14 U.S. Air Force pilots about trust and ethics when working with an AI teammate. The pilots saw themselves as something like parents to a developing machine teammate, responsible for its behavior and tolerant of its early mistakes. Once they saw it as mature, unethical actions would cost it their trust. To regain it, they would want to understand its reasoning and see signs that it was improving.
+
 Our latest paper is published:
 
 > Lopez, J., \*Textor, C., \*Lancaster, C., \*Schelble, B., Freeman, G., Zhang, R., McNeese, N., & Pak, R. (2023). The complex relationship of AI ethics and trust in human–AI teaming: insights from advanced real-world subject matter experts. *AI and Ethics,* 1-21.

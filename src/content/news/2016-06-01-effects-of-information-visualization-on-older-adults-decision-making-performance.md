@@ -5,6 +5,8 @@ date: 2016-06-01
 kind: publication
 ---
 
+**In plain language:** Choosing a Medicare prescription drug plan means comparing many plans on many features, which strains memory. Older adults aged 66 to 80 made more accurate and faster choices with a color-coded visual display than with a plain table.
+
 ### The paper can be downloaded here:
 
 [Price, M. M., Crumley-Branyon, J., Leidheiser, W., & Pak, R. (2016). Effects of information visualization on older adults’ decision-making performance in a medicare plan selection task: a comparative usability study. JMIR Human Factors.](http://humanfactors.jmir.org/2016/1/e16/)

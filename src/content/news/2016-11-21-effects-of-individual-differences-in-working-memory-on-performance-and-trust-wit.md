@@ -5,6 +5,8 @@ date: 2016-11-21
 kind: publication
 ---
 
+**In plain language:** Automation helps when it is right and hurts when it is wrong, and both effects grow as it does more of the task. We found that wrong automation hurt people with lower working memory the most. People with lower working memory also trusted the automation more.
+
 Our latest article “Effects of individual differences in working memory on performance and trust with various degrees of automation” has been published on Taylor & Francis Online. It is available at: [http://www.tandfonline.com/doi/full/10.1080/1463922X.2016.1252806.](http://www.tandfonline.com/eprint/QWv3XzMDU44BbdpbIwKf/full)
 
 ABSTRACT

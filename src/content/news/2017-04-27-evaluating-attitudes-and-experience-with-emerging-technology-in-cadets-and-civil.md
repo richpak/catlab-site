@@ -5,6 +5,8 @@ date: 2017-04-27
 kind: publication
 ---
 
+**In plain language:** People born after 1980 are often assumed to be at ease with all technology. We surveyed college students and military cadets about technology ranging from phones to robotics. Both groups were surprisingly unfamiliar with emerging consumer technologies. Cadets had slightly less experience than students with mobile, social media, virtual reality and entertainment technology.
+
 Our new research has just been [published](http://psycnet.apa.org/index.cfm?fa=search.displayrecord&uid=2017-15646-001). The full text PDF is available by [clicking here](/files/2017/04/pak-rovira-mclaughlin-leidheiser-2017.pdf).
 
 Citation:

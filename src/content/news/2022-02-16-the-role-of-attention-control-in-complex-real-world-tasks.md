@@ -4,6 +4,8 @@ date: 2022-02-16
 kind: publication
 ---
 
+**In plain language:** Many real-world outcomes have been linked to working memory. This review argues that the ability to control attention often predicts behavior better, and that researchers should study it instead. It covers areas including testing, education, sports, police decision-making and human factors, and it gives advice on measuring attention control.
+
 Draheim, C., Pak, R., Draheim, A. A., & Engle, R. W. (2022). The role of attention control in complex real-world tasks. *Psychonomic Bulletin & Review*. https://doi.org/10.3758/s13423-021-02052-2
 
 Article link: [https://link.springer.com/article/10.3758/s13423-021-02052-2](https://link.springer.com/article/10.3758/s13423-021-02052-2)

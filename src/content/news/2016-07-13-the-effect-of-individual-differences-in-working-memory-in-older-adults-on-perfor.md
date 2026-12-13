@@ -5,6 +5,8 @@ date: 2016-07-13
 kind: publication
 ---
 
+**In plain language:** A common idea is that older adults over-rely on automation because working memory declines with age. We tested it. When the automation was right, older adults with better working memory performed better. When it was wrong, all older adults performed poorly, whatever their working memory.
+
 Our latest research is published and available here: [http://www.tandfonline.com/doi/full/10.1080/00140139.2016.1189599](http://www.tandfonline.com/doi/full/10.1080/00140139.2016.1189599)
 
 Pak, R., McLaughlin, A. C., Leidheiser, W., & Rovira, E. (2016). The effect of individual differences in working memory in older adults on performance with different degrees of automated technology. *Ergonomics*. http://doi.org/10.1080/00140139.2016.1189599

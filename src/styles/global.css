@@ -437,13 +437,37 @@ table.plain td:nth-child(2) {
   }
 }
 
+/* Motion. Pages cross-fade into each other (in browsers that support it) while the header stays put,
+   and links and buttons ease between colours. All of it is switched off for people who ask for less motion. */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.2s;
+}
+.site-header {
+  view-transition-name: site-header;
+}
+a,
+.btn {
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  @view-transition {
+    navigation: none;
   }
   *,
   *::before,
   *::after {
     transition: none !important;
+    animation: none !important;
   }
 }

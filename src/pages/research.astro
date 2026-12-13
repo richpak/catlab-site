@@ -133,6 +133,36 @@ const postLink = (start) => {
     height: auto;
     margin-top: 1.75rem;
   }
+  /* Each drawing draws itself once, when it scrolls into view (set up by the script below). */
+  .figure :global(svg.pending > *) {
+    opacity: 0;
+  }
+  .figure :global(svg.drawn > *) {
+    animation: fig-in 0.45s ease both;
+    animation-delay: var(--d, 0ms);
+  }
+  .figure :global(svg.drawn > .line) {
+    stroke-dasharray: var(--len);
+    animation: fig-draw 0.8s ease both;
+    animation-delay: var(--d, 0ms);
+  }
+  @keyframes fig-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes fig-draw {
+    from {
+      opacity: 0;
+      stroke-dashoffset: var(--len);
+    }
+    15% {
+      opacity: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
   .papers {
     margin-top: 1.75rem;
     padding: 1.1rem 1.25rem 1.2rem;
@@ -212,3 +242,33 @@ const postLink = (start) => {
     }
   }
 </style>
+
+<script>
+  // Draws each theme's drawing when it scrolls into view: lines trace themselves, other shapes fade in, in order.
+  // Skipped for people who ask for less motion; without this script the drawings simply show.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const drawings = document.querySelectorAll<SVGSVGElement>('.figure svg');
+    drawings.forEach((svg) => {
+      [...svg.children].forEach((el, i) => {
+        const shape = el as SVGGeometryElement;
+        shape.style.setProperty('--d', Math.min(i * 45, 900) + 'ms');
+        // A plain stroked line (no fill, not dashed) is traced from start to end.
+        if (el.tagName === 'path' && !el.hasAttribute('fill') && !el.hasAttribute('stroke-dasharray')) {
+          shape.style.setProperty('--len', String(Math.ceil(shape.getTotalLength())));
+          el.classList.add('line');
+        }
+      });
+      svg.classList.add('pending');
+    });
+    const seen = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          e.target.classList.replace('pending', 'drawn');
+          seen.unobserve(e.target);
+        }),
+      { threshold: 0.5 },
+    );
+    drawings.forEach((svg) => seen.observe(svg));
+  }
+</script>

@@ -8,11 +8,49 @@
   --deep: #3b2160;
   --accent: #522d80;
   --hot: #f56600;
+  /* --brand is the solid purple behind white text. --on-fill is the text on a button or other filled shape. */
+  --brand: #522d80;
+  --on-fill: #fff;
+  --field: #fff;
+  --select: #e3d6f5;
+  --soft-hover: #e6def2;
+  --header-bg: rgba(251, 250, 247, 0.88);
+  --footer-bg: #2e1a47;
+  color-scheme: light dark;
   --sans: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --radius: 2px;
   --card-radius: 6px;
   --wide: 72rem;
   --prose: 44rem;
+}
+
+/* Dark mode, for visitors whose device is set to dark. The page turns a neutral charcoal,
+   text turns light, and the link purple is lightened so it stays readable. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #161618;
+    --ink: #ececee;
+    --muted: #a4a4ac;
+    --line: #333338;
+    --soft: #212125;
+    --accent: #b9a5e6;
+    --hot: #ff8a3d;
+    --on-fill: #161618;
+    --field: #1d1d20;
+    --select: #4c3673;
+    --soft-hover: #2b2b30;
+    --header-bg: rgba(22, 22, 24, 0.85);
+    --footer-bg: #0e0e10;
+  }
+  /* The Research drawings are drawn in fixed colours, so they are re-coloured here. */
+  .figure svg [stroke='#522d80'] { stroke: var(--accent); }
+  .figure svg [fill='#522d80'] { fill: var(--accent); }
+  .figure svg [stroke='#c9bfdc'] { stroke: #55555e; }
+  .figure svg [fill='#efeaf6'] { fill: var(--soft); }
+  .figure svg [fill='#fbfaf7'], .figure svg [fill='#fff'] { fill: var(--paper); }
+  .figure svg [stroke='#fff'] { stroke: var(--paper); }
+  .figure svg [stroke='#f56600'] { stroke: var(--hot); }
+  .figure svg [fill='#f56600'] { fill: var(--hot); }
 }
 
 *,
@@ -52,7 +90,7 @@ a:hover {
 }
 
 ::selection {
-  background: #e3d6f5;
+  background: var(--select);
   color: var(--ink);
 }
 
@@ -114,7 +152,7 @@ h3 {
 .skip:focus {
   left: 1rem;
   top: 1rem;
-  background: #fff;
+  background: var(--paper);
   padding: 0.5rem 0.75rem;
   z-index: 30;
 }
@@ -125,7 +163,7 @@ h3 {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(251, 250, 247, 0.88);
+  background: var(--header-bg);
   -webkit-backdrop-filter: saturate(180%) blur(14px);
   backdrop-filter: saturate(180%) blur(14px);
   border-bottom: 1px solid transparent;
@@ -326,7 +364,7 @@ main {
   padding: 0.8rem 1.4rem;
   border-radius: 3px;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-fill);
   font-weight: 600;
   font-size: 0.98rem;
   text-decoration: none;
@@ -336,7 +374,7 @@ main {
 .btn:hover {
   background: var(--ink);
   border-color: var(--ink);
-  color: #fff;
+  color: var(--on-fill);
 }
 
 .btn.ghost {
@@ -345,7 +383,7 @@ main {
 }
 
 .btn.ghost:hover {
-  color: #fff;
+  color: var(--on-fill);
 }
 
 table.plain {
@@ -381,7 +419,7 @@ table.plain td:nth-child(2) {
 /* Footer */
 .site-footer {
   margin-top: 7rem;
-  background: #2e1a47;
+  background: var(--footer-bg);
   color: #c9ced6;
   padding: 4rem 0;
   font-size: 0.97rem;

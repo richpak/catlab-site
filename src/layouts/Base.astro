@@ -34,6 +34,7 @@ const shareImage = new URL(image ?? '/og.png', Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {plain && <meta name="robots" content="noindex" />}

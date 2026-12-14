@@ -9,7 +9,9 @@ export async function GET(context) {
     site: context.site,
     items: posts.map((post) => ({
       title: post.data.title,
-      pubDate: post.data.date,
+      // Post dates are stored as midnight UTC, which feed readers in the Americas show as the evening before.
+      // Noon UTC keeps the same calendar day in every time zone.
+      pubDate: new Date(post.data.date.getTime() + 12 * 60 * 60 * 1000),
       link: `/news/${post.id}/`,
     })),
   });

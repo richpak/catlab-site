@@ -9,6 +9,8 @@ const news = defineCollection({
     date: z.coerce.date(),
     kind: z.enum(['news', 'publication']).default('news'),
     image: z.string().optional(),
+    // What the image shows, for screen readers and image search.
+    imageAlt: z.string().optional(),
   }),
 });
 

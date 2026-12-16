@@ -4,7 +4,7 @@ date: 2017-12-02
 kind: news
 ---
 
-Margaux Ascherl (Price) [discusses her work at John Deere](http://www.apa.org/monitor/2017/12/job-ascherl.aspx).![](/files/2017/12/2017-12-job-asherl_tcm7-226548-200x146.jpg)
+Margaux Ascherl (Price) [discusses her work at John Deere](http://www.apa.org/monitor/2017/12/job-ascherl.aspx).![Margaux Ascherl standing in a field beside a John Deere sprayer](/files/2017/12/2017-12-job-asherl_tcm7-226548-200x146.jpg)
 
 The world’s population of 7.3 billion is predicted to grow to 9.7 billion by 2050, according to the Global Harvest Initiative. To feed all those people, global agricultural productivity must increase by 1.75 percent annually.
 

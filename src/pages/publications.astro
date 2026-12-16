@@ -35,7 +35,7 @@ const sections = [
     {
       books.map((b) => (
         <a class="book" href={b.link}>
-          <Image src={cover(b.image)} alt="" height={220} />
+          <Image src={cover(b.image)} alt={`Cover of ${b.title}`} height={220} />
           <span>
             <strong>{b.title}</strong>
             <small>

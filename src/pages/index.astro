@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import NewsList from '../components/NewsList.astro';
 import labPhoto from '../assets/lab-2022.jpeg';
 import { allNews, loadData, personPages, slug } from '../lib/data.js';
+import { homeSchema } from '../lib/schema.js';
 
 const news = (await allNews()).slice(0, 5);
 const people = loadData('people');
@@ -11,7 +12,7 @@ const pages = await personPages();
 const { themes } = loadData('research');
 ---
 
-<Base>
+<Base schema={homeSchema()}>
   <section class="hero">
     <p class="eyebrow">Cognition and Automated Technology Lab · Clemson University</p>
     <h1>How people think about, trust, and work with <span>automation and AI.</span></h1>

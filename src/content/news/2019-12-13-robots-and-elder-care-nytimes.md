@@ -3,6 +3,7 @@ title: Robots and elder care — NYTimes
 date: 2019-12-13
 kind: news
 image: /files/2019/12/13jackson-mobileMasterAt3x.jpg
+imageAlt: Illustration of an older person in a wheelchair among green robots, with a large pair of eyes on a screen behind
 ---
 
 I was quoted in a [recent story on the ethical dilemma](https://nyti.ms/2rGsdni) of robots and elder care by Maggie Jackson:

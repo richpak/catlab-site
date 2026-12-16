@@ -3,6 +3,7 @@ title: Liberty Mutual Medal
 date: 2019-10-02
 kind: news
 image: /files/2019/10/TERG.jpg
+imageAlt: Cover of the journal Ergonomics
 ---
 
 Our recent [paper](/news/2018-03-26-from-automation-to-autonomy-the-importance-of-trust-repair-in-human-machine-inte/) was awarded the [2019 Liberty Mutual Medal](https://think.taylorandfrancis.com/journal-prize-ergonomics-iea-liberty-mutual-medal/).

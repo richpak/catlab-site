@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { inlineMd } from '../../lib/data.js';
+import { personSchema } from '../../lib/schema.js';
 
 // One page per file in src/content/people.
 export async function getStaticPaths() {
@@ -19,7 +20,7 @@ const rest = cut === -1 ? '' : html.slice(cut);
 const fullName = p.degree ? `${p.name}, ${p.degree}` : p.name;
 ---
 
-<Base title={p.name} description={p.description ?? `${fullName}, CAT Lab at Clemson University.`}>
+<Base title={p.name} description={p.description ?? `${fullName}, CAT Lab at Clemson University.`} schema={personSchema(page)}>
   <div class:list={['bio', { plain: !p.photo && !p.email }]}>
     <div class="prose">
       {p.role && <p class="eyebrow">{p.role}</p>}

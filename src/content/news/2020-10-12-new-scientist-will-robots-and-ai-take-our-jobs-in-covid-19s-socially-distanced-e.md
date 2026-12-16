@@ -4,6 +4,7 @@ title: "[New Scientist] Will robots and AI take our jobs in covid-19’s sociall
 date: 2020-10-12
 kind: news
 image: /files/2020/10/ns.png
+imageAlt: New Scientist logo
 ---
 
 Briefly [quoted](https://www.newscientist.com/article/mg24833031-000-will-robots-and-ai-take-our-jobs-in-covid-19s-socially-distanced-era/) in an article describing how COVID might accelerate the adoption of AI/Automation.

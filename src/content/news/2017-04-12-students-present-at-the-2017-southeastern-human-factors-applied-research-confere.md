@@ -5,8 +5,8 @@ date: 2017-04-12
 kind: news
 ---
 
-![](/files/2017/04/395A6155-1024x683.jpg)
+![Will Leidheiser at a poster session](/files/2017/04/395A6155-1024x683.jpg)
 *Will Leidheiser*
 
-![](/files/2017/04/395A6181-1024x683.jpg)
+![Dan Quinn explaining a poster to a visitor](/files/2017/04/395A6181-1024x683.jpg)
 *Dan Quinn*

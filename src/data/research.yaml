@@ -10,7 +10,7 @@ themes:
       - People differ in how well they work with automated systems. We study which cognitive abilities explain those differences. Attention control is a main focus. Attention control is the ability to keep attention on what matters and to resist distraction. We also measure working memory and fluid intelligence.
       - Recent studies ask which abilities different levels of automation support. They also ask how abilities shape the way a person's trust recovers after a system makes mistakes. This work is funded by the National Science Foundation, in collaboration with Randall Engle at Georgia Tech.
     papers:
-      - title: "What does automation automate? A new look at the relationship between automation and individual differences in cognitive abilities"
+      - title: "A new look at the relationship between individual differences in cognitive abilities and automation-assisted performance"
         cite: "Textor, Pak, McLaughlin, & Engle (2026), Human Factors"
         post: "2026-09-23"
       - title: "Cognitive abilities and trust calibration: Understanding individual differences in automation trust dynamics"
@@ -36,7 +36,7 @@ themes:
       - title: "When do students seek AI help? Exploring within-person and between-person differences"
         cite: "Pak, McLaughlin, Rovira, & Engle (2026), Journal of Psychology and AI"
         post: "2026-11-17"
-      - title: "Polite AI mitigates user susceptibility to AI chatbot hallucinations"
+      - title: "Polite AI mitigates user susceptibility to AI hallucinations"
         cite: "Pak, Rovira, & McLaughlin (2024), Ergonomics"
         post: "2024-11-29-polite"
 

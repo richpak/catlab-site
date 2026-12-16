@@ -78,14 +78,16 @@ const fullName = p.degree ? `${p.name}, ${p.degree}` : p.name;
     grid-template-columns: minmax(0, 1fr);
   }
   .facts {
-    margin: 1.5rem 0 2rem;
+    margin: 1.25rem 0 1.75rem;
+    font-size: 0.9rem;
+    line-height: 1.45;
     border-bottom: 1px solid var(--line);
   }
   .facts > div {
     display: grid;
-    grid-template-columns: 11rem minmax(0, 1fr);
-    column-gap: 1.25rem;
-    padding: 0.5rem 0;
+    grid-template-columns: 9rem minmax(0, 1fr);
+    column-gap: 1rem;
+    padding: 0.3rem 0;
     border-top: 1px solid var(--line);
   }
   .facts dt {
@@ -119,21 +121,13 @@ const fullName = p.degree ? `${p.name}, ${p.degree}` : p.name;
       margin-bottom: 0;
     }
   }
-  /* On phones the title sits above the organization instead of beside it. */
   @media (max-width: 30rem) {
-    .facts {
-      font-size: 1rem;
-      line-height: 1.5;
-    }
     .facts > div {
-      grid-template-columns: minmax(0, 1fr);
-      padding: 0.35rem 0 0.4rem;
+      grid-template-columns: 7.5rem minmax(0, 1fr);
+      column-gap: 0.75rem;
     }
-    .facts dt {
-      font-size: 0.85rem;
-    }
-    .facts dd {
-      grid-column: 1;
+    .facts dd + dd {
+      margin-top: 0.3rem;
     }
   }
 </style>

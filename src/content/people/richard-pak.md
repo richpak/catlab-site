@@ -12,7 +12,7 @@ positions:
   - Fellow, [Human Factors and Ergonomics Society](https://www.hfes.org/)
   - Fellow, [American Psychological Association](https://www.apa.org/)
 links:
-  - "[Curriculum vitae (PDF)](https://clemson.box.com/s/9adwbuy01pioc9mwqcc7t2zybsmue20f)"
+  - "[Curriculum vitae (PDF)](/files/people/richard-pak-cv.pdf)"
   - "[Google Scholar profile](https://scholar.google.com/citations?user=Zhu3_2MAAAAJ)"
   - "[Lab publications](/publications/)"
 ---

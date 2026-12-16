@@ -12,48 +12,55 @@ export async function getStaticPaths() {
 
 const { page } = Astro.props;
 const p = page.data;
-// The links row goes after the opening paragraphs, above the first heading (or at the end when there is none).
-const html = page.rendered?.html ?? '';
-const cut = html.indexOf('<h2');
-const intro = cut === -1 ? html : html.slice(0, cut);
-const rest = cut === -1 ? '' : html.slice(cut);
+// Each position is written "Title, [Organization](address)". The table puts the title on the left and the
+// organization on the right, and neighbors with the same title (two fellowships, say) share a row.
+const rows = [];
+for (const line of p.positions) {
+  const [, title, place] = line.match(/^(.*?),\s*(\[[^\]]*\]\([^)]*\))\s*$/) ?? line.match(/^(.*),\s*([^,]+)$/) ?? [null, '', line];
+  const last = rows.at(-1);
+  if (last && title && last.title === title) last.places.push(place);
+  else rows.push({ title, places: [place] });
+}
 const fullName = p.degree ? `${p.name}, ${p.degree}` : p.name;
 ---
 
 <Base title={p.name} description={p.description ?? `${fullName}, CAT Lab at Clemson University.`} schema={personSchema(page)}>
-  <div class:list={['bio', { plain: !p.photo && !p.email }]}>
+  <div class:list={['bio', { plain: !p.photo }]}>
     <div class="prose">
       {p.role && <p class="eyebrow">{p.role}</p>}
       <h1>{fullName}</h1>
       {
-        p.positions.length > 0 && (
-          <ul class="roles">
-            {p.positions.map((line) => <li set:html={inlineMd(line)} />)}
-          </ul>
+        (rows.length > 0 || p.links.length > 0 || p.email) && (
+          <dl class="facts">
+            {rows.map((row) => (
+              <div>
+                {row.title && <dt>{row.title}</dt>}
+                {row.places.map((place) => <dd set:html={inlineMd(place)} />)}
+              </div>
+            ))}
+            {p.links.length > 0 && (
+              <div>
+                <dt>Links</dt>
+                {p.links.map((line) => <dd set:html={inlineMd(line)} />)}
+              </div>
+            )}
+            {p.email && (
+              <div>
+                <dt>Email</dt>
+                <dd>
+                  <a href={`mailto:${p.email}`}>{p.email}</a>
+                </dd>
+              </div>
+            )}
+          </dl>
         )
       }
-      <Fragment set:html={intro} />
-      {
-        p.links.length > 0 && (
-          <p class="links">
-            {p.links.map((line) => <Fragment set:html={inlineMd(line)} />)}
-          </p>
-        )
-      }
-      <Fragment set:html={rest} />
+      <Fragment set:html={page.rendered?.html ?? ''} />
     </div>
     {
-      (p.photo || p.email) && (
+      p.photo && (
         <aside>
-          {p.photo && <img src={p.photo} alt={p.name} width="262" />}
-          {p.email && (
-            <div class="card">
-              <h3>Contact</h3>
-              <p>
-                <a href={`mailto:${p.email}`}>{p.email}</a>
-              </p>
-            </div>
-          )}
+          <img src={p.photo} alt={p.name} width="262" />
         </aside>
       )
     }
@@ -70,16 +77,23 @@ const fullName = p.degree ? `${p.name}, ${p.degree}` : p.name;
   .bio.plain {
     grid-template-columns: minmax(0, 1fr);
   }
-  .roles {
-    list-style: none;
-    padding: 0;
+  .facts {
+    margin: 1.5rem 0 2rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .facts > div {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    column-gap: 1.25rem;
+    padding: 0.5rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .facts dt {
     color: var(--muted);
   }
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 1.5rem;
-    font-weight: 600;
+  .facts dd {
+    grid-column: 2;
+    margin: 0;
   }
   h1 {
     font-size: clamp(2.4rem, 5vw, 3.5rem);
@@ -92,12 +106,6 @@ const fullName = p.degree ? `${p.name}, ${p.degree}` : p.name;
     border-radius: var(--radius);
     margin-bottom: 1.25rem;
   }
-  aside h3 {
-    margin-top: 0;
-  }
-  aside p {
-    margin: 0;
-  }
   @media (max-width: 52rem) {
     .bio {
       grid-template-columns: 1fr;
@@ -105,12 +113,27 @@ const fullName = p.degree ? `${p.name}, ${p.degree}` : p.name;
     }
     aside {
       order: -1;
-      display: flex;
-      gap: 1.25rem;
-      align-items: start;
     }
     aside img {
       width: 7rem;
+      margin-bottom: 0;
+    }
+  }
+  /* On phones the title sits above the organization instead of beside it. */
+  @media (max-width: 30rem) {
+    .facts {
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+    .facts > div {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 0.35rem 0 0.4rem;
+    }
+    .facts dt {
+      font-size: 0.85rem;
+    }
+    .facts dd {
+      grid-column: 1;
     }
   }
 </style>

@@ -20,7 +20,7 @@ const image = (name) => images[`../assets/pictures/${name}`];
           {s.photos.map((p) => (
             <figure>
               <a href={image(p.image).src}>
-                <Image src={image(p.image)} alt={p.caption} width={640} height={440} fit="cover" position="attention" />
+                <Image src={image(p.image)} alt={p.caption} width={640} height={440} fit="cover" position={p.crop ?? 'attention'} />
               </a>
               {p.caption && <figcaption>{p.caption}</figcaption>}
             </figure>

@@ -1,3 +1,4 @@
+# The album crops each photo automatically. If it cuts someone off, add "crop: top", "centre" or "bottom".
 sections:
   - title: Past lab group
     photos:
@@ -35,6 +36,19 @@ sections:
         caption: Dr. Connie Ku at graduation (August 6, 2026)
       - image: connie-ku-graduation-2026-2.jpg
         caption: Dr. Connie Ku at graduation (August 6, 2026)
+      - image: hfes-2023-clemson-ncsu.jpg
+        caption: Clemson and NCSU at HFES 2023 (Washington DC)
+      - image: hfes-2022-claire-textor.jpg
+        crop: centre
+        caption: Claire Textor at HFES 2022 (Atlanta, GA)
+      - image: hfes-2022-student-chapter-gold-award.jpg
+        caption: Clemson Student HFES Chapter receiving Gold Status Award at HFES 2022 (Atlanta, GA)
+      - image: hfes-2019-seattle.jpg
+        caption: HFES 2019 (Seattle, WA)
+      - image: apa-2018-dan-quinn.jpg
+        caption: Dan Quinn at APA 2018 (San Francisco, CA)
+      - image: apa-2018-jeremy-lopez.jpg
+        caption: Jeremy Lopez at APA 2018 (San Francisco, CA)
       - image: IMG_0395.jpg
         caption: "Quinn, D.B., Pak, R., de Visser, E. (2017, July). Evaluating the effectiveness of human-inspired trust repair strategies with automation. Presented at the Applied Human Factors and Ergonomics 8th Annual Meeting. Los Angeles, CA: Applied Human Factors and Ergonomics."
       - image: IMG_0284-e1474914297512.jpg

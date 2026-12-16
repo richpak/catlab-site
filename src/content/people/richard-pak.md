@@ -9,8 +9,8 @@ positions:
   - Professor, [Clemson University Department of Psychology](https://www.clemson.edu/cbshs/departments/psychology/)
   - Director, [Clemson Human Factors Institute](https://www.clemson.edu/cbshs/departments/psychology/hfi/)
   - Faculty Associate, [Institute for Engaged Aging](https://www.clemson.edu/centers-institutes/aging)
-  - Fellow, Human Factors and Ergonomics Society
-  - Fellow, American Psychological Association
+  - Fellow, [Human Factors and Ergonomics Society](https://www.hfes.org/)
+  - Fellow, [American Psychological Association](https://www.apa.org/)
 links:
   - "[Curriculum vitae (PDF)](https://clemson.box.com/s/9adwbuy01pioc9mwqcc7t2zybsmue20f)"
   - "[Google Scholar profile](https://scholar.google.com/citations?user=Zhu3_2MAAAAJ)"
